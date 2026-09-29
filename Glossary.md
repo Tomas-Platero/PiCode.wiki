@@ -7,11 +7,11 @@ upstream, the PiCode sense is the one below.
 | --- | --- |
 | **Host** | The agent that executes: **Pi**. PiCode ships an internal one; connecting to an external one is optional. Vocabulary fixed by the owner. |
 | **Harness** | The layer organizing work above the host: **Gentle AI** (`gentle-pi` package + `gentle-ai` Go CLI). Also internal by default. |
-| **Pin** | The exact upstream version a build is verified against. Two: `upstream/stable.json` (VS Code commit) and `upstream/vscodium.json` (whose patches are vendored). They move together. |
-| **Product delta** | `distribution/product-delta.json` — the only source of PiCode's product identity: `set`, `unset`, `unsetNested`, `unsetArrayEntries`. Data, applied by a script. |
-| **Patch set** | `patches/vscodium/**` (inherited, verbatim, never hand-edited) and `patches/picode/**` (ours, numbered, TypeScript-level changes). |
+| **Pin** | The exact upstream version the tree is verified against: `upstream/stable.json` records the VS Code commit `picode-source/` descends from. It moves by hand, via a merge — see [Building PiCode](Building-PiCode). |
+| **Product delta** | `distribution/product-delta.json` — the only source of PiCode's product identity (including the version): `set`, `unset`, `unsetNested`, `unsetArrayEntries`. Data, applied to `picode-source/product.json` by `distribution/apply-product-delta.mjs` in phase 1 of the build. |
+| **Source tree** | `picode-source/` — PiCode's own source: the VS Code-derived editor with every PiCode change committed as code, versioned in the repository. Nothing is downloaded and nothing is applied; a newer VS Code arrives as a merge against this tree. |
 | **Portable profile** | The `data/` folder beside the executable: user data, extensions, tmp, and the Pi profile. Disposable; the future cloud-sync unit. |
-| **Connector** | The built-in core extension `extensions/picode` (produced by patch 12): provider catalog, models, keys, profile plumbing. Draws no UI — that is the rule. |
+| **Connector** | The built-in core extension `extensions/picode` (compiled by phase 2 of the build): pi's model provider, the `@pi` participant, MCP tools, profile import, themes. Draws no UI of its own — that is the rule. |
 | **Agent host** | The core process slot (`src/vs/platform/agentHost/`) where VS Code puts its agents; Pi enters it as an `IAgent` provider. |
 | **RPC mode** | `pi --mode rpc`: JSONL over stdio, **LF-only framing**, delta events assembled client-side, usage per message not total. |
 | **Managed runtime** | Pi installed by PiCode into `resources/pi-runtime`, pinned version, invoked as `node …/cli.js` (no `.cmd` shim — CVE-2024-27980 hardening). |
@@ -22,8 +22,7 @@ upstream, the PiCode sense is the one below.
 | **Work unit** | One reviewable change: a commit or PR slice a human can hold in their head. The unit of both git and review discipline. |
 | **RDD / receipt** | Receipt-Driven Development: Gentle AI's review lifecycle (frozen candidate, lineage, capture, acknowledgement). Its switch belongs to the user; PiCode exposes state, invents no policy. |
 | **Open VSX** | The extension gallery this editor may install from; the Microsoft Marketplace is not licensed for third-party builds. |
-| **Legacy panel** | `extensions/picode-pi-chat` — the retired webview surface, quarantined until its core migration finishes. |
-| **`picode-source/`** | The fetched VS Code tree at the pin — a build output, gitignored; **never** committed. |
+| **Legacy panel** | The retired webview surface (`extensions/picode-pi-chat`): removed by the owner's decision on 2026-09-27. Its replacement is the **native chat modified in the core** (`src/vs/workbench/contrib/chat/**` plus `src/vs/platform/agentHost/`). |
 
-Related: [What PiCode Is](What-PiCode-Is) · [The Patch System](The-Patch-System)
+Related: [What PiCode Is](What-PiCode-Is) · [Building PiCode](Building-PiCode)
 · [Decisions Log](Decisions-Log)

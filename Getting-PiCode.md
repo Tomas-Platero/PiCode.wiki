@@ -27,22 +27,20 @@ PiCode; copying it moves your whole PiCode to another machine.
 No profile travels inside the archive itself: fresh ZIP, fresh start. Continue
 with [First Run and the Wizard](First-Run-and-the-Wizard).
 
-## 2. To work on it: a fresh clone is not runnable yet
+## 2. To work on it: clone, build, done
 
-The repository root doubles as the distribution root, but the ~1 GB editor
-payload is **not in git** and cannot be (GitHub rejects files over 100 MB; the
-executable alone is 212 MB). What is versioned is the layer that turns a stock
-tree into PiCode: patches, pins, product delta, build scripts, CI.
+The repository carries **PiCode's own source tree**: `picode-source/` is the
+VS Code-derived editor with every PiCode change committed as code, versioned right here.
+There is nothing to download and nothing to apply — clone this repository and compile:
 
-You then pick one of the two build paths:
+- Clone the repository and run `./dev/build.sh` (from Git Bash on Windows). Warm builds
+  take a few minutes; `./dev/build.sh -o` checks the tree in seconds without compiling.
+- Releases are produced by exactly this build — what you compile is what ships.
+- Changing editor behaviour means writing TypeScript in `picode-source/` and committing
+  it, like any other change.
 
-- **The source build** — clone VS Code at the pinned commit, apply the patch
-  sets, compile. This is the way to change editor behaviour and the way
-  releases are produced. → [Building PiCode](Building-PiCode)
-- **The ZIP path** — extract a stock VSCodium archive at the repo root and run
-  `distribution/apply-picode.ps1` to stamp the PiCode layer onto it. Fast, no
-  toolchain, but it cannot touch compiled core. →
-  [Distribution and Licensing](Distribution-and-Licensing)
+The full dependencies, the five build phases and the GUI alternative are in
+[Building PiCode](Building-PiCode).
 
 If you plan to contribute, read [CONTRIBUTING.md](https://github.com/Tomas-Platero/PiCode/blob/main/CONTRIBUTING.md)
 first — it names the rules that have burned the project before.
@@ -52,7 +50,7 @@ first — it names the rules that have burned the project before.
 | Symptom | Meaning |
 | --- | --- |
 | SmartScreen warning (Windows) | the binary is unsigned; verify checksum, run anyway |
-| No update check ever happens | by design — the in-product updater is disabled so a patched tree cannot be silently replaced |
+| No update check ever happens | by design — the in-product updater is disabled so the built tree cannot be silently replaced |
 | `Language model unavailable` in chat | no provider connected yet — connect one in the wizard or [Pi Inside](Pi-Inside) |
 | A theme cannot install | it exists only on the Microsoft Marketplace; this editor installs from Open VSX |
 

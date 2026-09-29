@@ -3,84 +3,103 @@
 Honesty first: this page distinguishes **shipped and observed** from
 **shipped-but-unverified** from **planned**. The authoritative internal list is
 [`docs/TAREAS.md`](https://github.com/Tomas-Platero/PiCode/blob/main/docs/TAREAS.md)
-(Spanish); this is its public mirror, and when the two disagree, the internal
-one wins.
+(Spanish); this is its public mirror, and when the two disagree, the internal one wins.
+
+**The shape of the world changed on 2026-09-27**: the editor tree is no longer produced
+by a build step — `picode-source/` **is PiCode's source**, versioned in the repository,
+and the retired patch machinery was deleted by the owner's decision (its cleanup and the
+legacy quarantine are **done**). Since 2026-09-29 the product also ships under the
+**lightweight cut**: ten extension folders removed (test-only suites, mermaid preview,
+the notebook pair, Microsoft/GitHub authentication, GitHub), ESLint out of the
+toolchain, `.vscode/` dev config out — an agent-driven code editor ships what it needs,
+and a folder under `extensions/` needs a justification to exist.
 
 ## Shipped and verified
 
-- **Source build** to `PiCode.exe` / Linux trees, with pinned VS Code
-  (`1.135.0`) and a vendored VSCodium patch set — full builds in CI on both
-  OSes, releases with installers and checksums.
-- **Copilot out of the chat** (two real causes found in real logs) and out of
-  the model selector (strings verified zero in the built editor).
-- **`@pi` as the default chat participant** — ask/agent/edit modes; the VS Code
-  Agents window removed (six actions, chat tips, welcome banner — by code, not
-  settings).
-- **Providers in settings**: per-provider rows, the OAuth subscription list
-  from Pi itself, custom endpoint form; declarations project into Pi's files.
-- **MCP bridge**: editor MCP tools handed to Pi through the editor's
-  permissions (thirteen executed checks).
-- **Chat ↔ Pi quality**: the selector drives Pi hot, thinking level, reasoning
-  visibility, editor context travels with the message (120-line / 8000-char
-  caps).
-- **Theme gallery** with previews rendered from each theme's own colours;
-  marketplace-only themes explained rather than failing silently.
-- **First-run wizard** (runtime → provider/model → Gentle → theme), import
-  with counts, credentials unchecked by default.
-- **English product copy** swept clean; the sweep verified against the built
-  editor.
-- **Pinned dual runtime** (path/managed/custom × rpc/embedded) from the panel
-  era, still true for the core build.
+- **The tree is the source**: full builds from `picode-source/` end in `PiCode.exe`,
+  with VS Code `1.135.0` pinned in `upstream/stable.json`; ~3–4 minute warm builds via
+  the esbuild route, CI and releases on GitHub.
+- **Copilot out of the chat** (two real causes found in real logs) and out of the model
+  selector (strings verified zero in the built editor).
+- **The native chat modified in the core** — model selector, sessions; the retired
+  webview panel and its standalone extension are gone, their replacement lives in
+  `src/vs/workbench/contrib/chat/**` plus `src/vs/platform/agentHost/`.
+- **`@pi` inside the chat**: the selector's model is the one pi runs (switchable hot),
+  thinking level, reasoning on request, editor context travelling with the message, and
+  progress saying *which* tool the agent is running.
+- **Providers in settings**: a form row per provider (name, endpoint, dialect, key) —
+  `Settings > Chat > Providers` with `picode.providers`; the OAuth subscription list
+  from Pi itself (41 providers measured, 8 with subscription), ordered by use.
+- **MCP bridge**: editor MCP tools handed to pi through the editor's permissions and
+  confirmations; MCP page with servers, edit/remove, and install deep links.
+- **pi's settings in `Settings > Chat > Pi`**: three settings that do something —
+  thinking, reasoning visibility, editor context.
+- **The VS Code Agents window out**: its six actions unregistered (button, menu entry,
+  shortcut, palette commands, welcome banner, tips).
+- **English product copy** swept clean; the sweep verified against the built editor.
+- **The connector** (`picode-source/extensions/picode`, ~5,400 lines in 24 files,
+  built-in): pi's model provider for the native chat, the `@pi` participant, MCP tools,
+  an assistant, profile import and themes; **158 connector tests green**, core typecheck
+  at zero errors.
+- **Management round (10 points, 2026-09-28)**: models at startup with a 5-min refresh,
+  MCP page, packages as a table, agents surfaced via Gentle AI, update notifications
+  with an Update button (`pi update --all`), and the root cause of the ByteString header
+  defect fixed.
 
-## In progress (the open migration)
+## In progress
 
-The 2026-09-24 pivot moved everything from the old webview panel into the
-editor core. What is **not finished**:
+What is **not finished** (sizes from the internal board — 🟢 small, 🟡 medium, 🔴 large):
 
-1. **Pi's models surfacing in the editor's model window** — until then a fresh
-   build can answer "Language model unavailable". The editor's registration
-   door is stable; Pi's catalog is already readable. 🟡
-2. **The agent-host class joining session and translation** — the biggest
-   single piece; session bridge and event mapping are written and compiling,
-   but nothing wires them into one `IAgent` yet. 🔴
-3. **Registering Pi as a provider and disabling Claude/Codex** — must follow 2;
-   switching them off first empties the picker. 🟢
-4. **Connector content** — the built-in `extensions/picode` exists with an
-   intentionally empty `activate`; its first real payload (providers service)
-   is pending. 🟡
-5. **Gentle AI skills inside packages** are discovered by the hub for agents
-   (23) but not for package skills (13) — the discovery table cannot express
-   package paths yet. 🟢
-6. **Recovering panel-era value** into the core chat: Pi statistics, command
-   catalog, session list/resume/fork. 🟡
-7. **Legacy quarantine**: `legacy/picode-pi-chat.tar.gz` cleanup, removal of
-   the panel step from the ZIP apply script. 🟢
+1. **pi's models surfacing in the editor's model window** 🟡 — until then a fresh build
+   can answer "Language model unavailable". The editor's registration door is stable;
+   pi's catalog is already readable.
+2. **The agent-host class joining session and translation** 🔴 — the biggest single
+   piece; with it pi answers **with its own loop** and its own tools. (The old
+   "session + translation" work was anchored to the retired panel; in the current model
+   the piloting lives in the connector, and what exactly remains will be known by
+   opening the shipped chat and testing it.)
+3. **Registering the host and switching off the other agents** 🟢 — pi as the *only*
+   agent of the editor; it follows 2, because switching them off first empties the picker.
+4. **The first-run assistant** 🟡 — ask what to do: pi from inside · connect an external
+   one · import a configuration.
+5. **Connecting to an external pi / migrating its configuration** 🟡 — the user's
+   choice; nothing is written outside the profile.
+6. **Gentle AI package skills** 🟢 — discovery surfaces the packages' agents (23) but
+   not their 13 skills; the discovery table cannot express package paths yet.
+7. **Connector live check** 🟡 — open the chat of the packed editor and talk: the
+   end-to-end confirmation is pending.
+8. **Recovering panel-era value** into the core chat: pi statistics, its commands and
+   sessions (editor context already travels with every message). 🟡
 
 ## Planned, not started
 
-- **Cloud profile sync** — the commercial layer: `data/` up and down as one
-  unit, credentials encrypted, explicit consent. 🔴
+- **Cloud profile sync** 🔴 — the commercial layer: `data/` up and down as one unit,
+  credentials encrypted, explicit consent.
 - **Language packs** for non-English surfaces.
-- **Code signing** once a certificate exists (CI is already wired for the
-  secrets).
-- **Update feed** publication for the auto-update mechanism that is currently
-  patched in but never pointed at anything (and intentionally disabled for the
-  in-product updater).
+
+## Decided against (do not propose)
+
+- A PiCode-owned panel, tab or settings page — the surface is the editor.
+- Writing into the machine's pi: no configuration, credentials or sessions; one
+  direction, inwards.
+- Reimplementing providers, OAuth, skills or the orchestrator — pi and Gentle AI
+  already bring them.
+- Duplicating a pi setting in the editor (it happened once with the default model; it
+  was retired, and a test keeps it from coming back).
+- Marking something done because it compiles.
 
 ## Known limitations (current, not roadmap)
 
 - Windows binaries **unsigned** → SmartScreen warning on first run.
-- Interactive surfaces have **no automated coverage**; every *decision*
-  around them is tested, clicks are checked by hand.
-- **macOS** refuses explicitly; **ARM** targets are not wired.
-- A theme that exists **only** on the Microsoft Marketplace cannot install
-  (Open VSX is the licensed gallery).
-- The managed Pi runtime installs **on demand** (~410 MB) — first use takes
-  time and space.
-- The ZIP path and the source path still number versions differently — open
-  owner decision.
+- Interactive surfaces have **no automated coverage**; every *decision* around them is
+  tested, clicks are checked by hand.
+- **macOS** is not wired; **ARM** targets are not wired.
+- A theme that exists **only** on the Microsoft Marketplace cannot install (Open VSX is
+  the licensed gallery).
+- The managed pi runtime installs **on demand** (~410 MB) — first use takes time and
+  space.
 
 ---
-The defects found on the way (including by independent review passes) are not
-hidden here; each has its record in
+The defects found on the way (including by independent review passes) are not hidden
+here; each has its record in
 [`odd/tasks/`](https://github.com/Tomas-Platero/PiCode/tree/main/odd/tasks).

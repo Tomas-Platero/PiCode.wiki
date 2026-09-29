@@ -22,7 +22,7 @@ already there. No setup ceremony, no Copilot anywhere.
 | connecting models or providers | [Pi Inside — Providers](Pi-Inside) |
 | curious how it is assembled | [Architecture](Architecture) |
 | contributing to the distribution | [Building PiCode](Building-PiCode) |
-| touching editor behaviour | [The Patch System](The-Patch-System) |
+| touching editor behaviour | [Building PiCode](Building-PiCode) |
 | wondering why a decision looks odd | [Decisions Log](Decisions-Log) |
 | hitting a build/CI failure | [CI and Releases](CI-and-Releases) |
 | looking for a term (host, harness, pin, delta…) | [Glossary](Glossary) |
@@ -42,8 +42,9 @@ All three are MIT-licensed. See [Distribution and Licensing](Distribution-and-Li
 
 - **Current release:** `v0.1.2` — Windows portable + installer, Linux portable +
   `.deb`/`.rpm`, all with `SHA256SUMS.txt`.
-- **Built on:** VS Code `1.135.0` (pinned), VSCodium patches `1.135.06055`,
-  Pi `0.87.1` (pinned).
+- **Built on:** VS Code `1.135.0` (pinned in `upstream/stable.json`) — the source is
+  PiCode's own, versioned in the repository — with pi `0.87.1` pinned in
+  `distribution/runtime.json`.
 - **Platforms:** Windows x64 (primary), Linux x64. macOS refuses with an
   explicit message.
 - **License:** MIT. The product speaks English; other languages come through

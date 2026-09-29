@@ -1,104 +1,156 @@
 # Architecture
 
-PiCode is built in layers, each independently replaceable. That is what keeps
-a "modified VS Code" lightweight instead of a monolithic fork.
+## The repository layout
+
+Every top-level folder is one role, and the boundaries between them are what keeps
+upstream merges cheap and the product layers replaceable:
+
+| Path | Role |
+| --- | --- |
+| `picode-source/` | **Layer 1 — the editor.** PiCode's own source tree: the VS Code-derived editor with the PiCode changes and identity committed in its history. Upstream merges land here, and only here. |
+| `distribution/` | **Layer 4 — the product as data.** The product delta (the single home of identity and version), first-run defaults, the pinned pi runtime and the brand assets. |
+| `dev/` | The build engine: the five-phase build, staging, the update feed, the pi runtime installer. |
+| `builder/` | The C#/WinUI 3 front-end that drives the same pipeline with one button. |
+| `upstream/` | The pin file: the VS Code version the tree descends from. |
+| `docs/` | Internal papers: architecture, distribution, CI, decisions, the task board. |
+| `odd/tasks/` | The ODD feature records — one per non-trivial change, with decisions, checks and defects. |
+| `assets/` | Brand images of the repository itself. |
+
+Nothing of ours lives inside `picode-source/` except code the editor itself runs. The
+identity, defaults and release data stay outside the tree, applied onto it — that is why
+bringing a newer VS Code is a merge against `picode-source/` and nothing else has to move.
+
+## The layered model
 
 ```text
-┌────────────────────────────────────────────────────────────┐
-│ 4. Experience   PiCode defaults, first-run wizard,         │
-│                 curated settings, portable profile         │
-├────────────────────────────────────────────────────────────┤
-│ 3. Agent        @pi in the editor Chat, the agent host,    │
-│                 the connector, the customization hub       │
-├────────────────────────────────────────────────────────────┤
-│ 2. Runtime      Pi (pinned), Gentle AI packages,           │
-│                 built-in extensions, Open VSX gallery      │
-├────────────────────────────────────────────────────────────┤
-│ 1. Editor       VS Code at the pinned commit + VSCodium    │
-│                 patches + PiCode patches + product delta   │
-└────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────┐
+│ 4. Experience layer   the product delta, first-run defaults,     │
+│                       the portable profile, the update feed      │
+├──────────────────────────────────────────────────────────────────┤
+│ 3. Agent layer        the native chat, modified in the core,     │
+│                       speaking to pi (RPC + CLI)                 │
+├──────────────────────────────────────────────────────────────────┤
+│ 2. Extension layer    the agent runtime (pi, gentle-pi), the     │
+│                       trimmed built-in extensions, Open VSX      │
+├──────────────────────────────────────────────────────────────────┤
+│ 1. Editor layer       the owned source tree in picode-source/    │
+└──────────────────────────────────────────────────────────────────┘
 ```
 
-## Layer 1 — the editor, compiled from pinned source
+### Layer 1 — Editor: the owned source tree
 
-The chain (see [Building PiCode](Building-PiCode) for commands):
+`picode-source/` is not a vendored archive: it is **PiCode's source**, versioned in this
+repository. The packer collects every extension under `picode-source/extensions/`, the
+identity is applied to `picode-source/product.json` before compilation, and the checksums
+are computed over the result — so a behaviour change is written in TypeScript, in the
+tree itself, never patched onto a minified bundle.
 
-```text
-VS Code commit (upstream/stable.json)
-  → patches/vscodium/**    (vendored verbatim: removes Microsoft identity,
-                            telemetry, Copilot hooks, cloud, updater)
-  → patches/picode/**      (PiCode's own source changes, numbered)
-  → distribution/product-delta.json   (brand, gallery, pruned keys)
-  → npm ci + gulp          → PiCode-Win32-x64/ or PiCode-linux-x64/
-```
+The build is `dev/build.sh` in five phases — see [Building PiCode](Building-PiCode).
+`builder/` drives the same pipeline through a GUI. CI builds on push and the release
+workflow reads the version from `distribution/product-delta.json` before tagging — see
+[CI and Releases](CI-and-Releases).
 
-Key properties, all deliberate:
+**The lightweight cut (2026-09-29)** is a standing property of this layer, not a one-off:
+the product ships what an agent-driven code editor needs, nothing else. Ten extension
+folders were removed (the four test-only extensions, mermaid preview, the notebook
+pair, Microsoft/GitHub authentication and the GitHub extension), ESLint was removed from
+the toolchain, and regenerable artefacts stay out of the tree. Removing a folder under
+`extensions/` removes it from the product — the packer has no exclusion list.
 
-- **Product keys can be deleted, not just overridden.** That is what makes the
-  Copilot and telemetry removal real. The old user-level `product.json`
-  overlay could only restate keys — abandoned in
-  [ADR-011](Decisions-Log#adr-011).
-- **Compiled core used to be untouchable** (a `checksums` map over the bundle
-  guards the binary path). On the source path the limit is lifted: patches are
-  TypeScript against real source, and checksums are computed over the result.
-- **Two residual truths** survive on the binary path: a hardcoded `code-oss`
-  default in minified core still names Copilot (`chat.disableAIFeatures` is
-  the effective switch), and keys that core iterates without a guard must be
-  empty rather than absent.
+Two properties of the layer shape everything above it:
 
-## Layer 2 — the runtime
+- **Product keys can be deleted, not just overridden.** That is what makes the removal
+  of Copilot and the telemetry endpoints real rather than cosmetic.
+- **`resources/app/extensions/` is the built-in scan path.** Built-ins need no install
+  step and no compiled-in extension list.
 
-Pi is **pinned and shipped by PiCode**, never resolved from the user's PATH
-([ADR-010](Decisions-Log#adr-010)): reproducible behaviour and meaningful
-verification require knowing which agent version ran. `picode.pi.executablePath`
-remains as the user's escape hatch. The managed Pi (~410 MB installed) is
-fetched on demand, not carried in the archive.
+### Layer 2 — Extensions
 
-Gentle AI arrives as Pi packages (`gentle-pi`, `gentle-engram`) installed
-through Pi's own mechanism.
+- **The agent runtime**: `pi` and the `gentle-pi` package, pinned in
+  `distribution/runtime.json` and installed into the pack by `dev/pi-runtime.sh`. They
+  are executables the agent layer talks to, decoupled from the editor so they update
+  independently. Which one runs is the owner's choice (`picode.pi.runtime`).
+- **The built-in extensions**: the trimmed set the source tree ships (language
+  colorizers for every language, `git`, TypeScript, JSON/HTML/CSS language features,
+  markdown preview without mermaid, `emmet`, themes, the `picode` connector).
+- **Anything else** the owner installs comes from Open VSX — the Microsoft marketplace
+  is not licensed for third-party builds.
 
-## Layer 3 — the agent integration
+### Layer 3 — Agent: in the core, not an extension
 
-The pivot of the project (2026-09-24): **the surfaces are the editor's**.
-There is no PiCode-owned panel, tab or settings page. Concretely:
+The first agent surface was a standalone extension (`extensions/picode-pi-chat`); it was
+retired on 2026-09-27 and its replacement is **the native chat modified in the core**
+(`src/vs/workbench/contrib/chat/**` carries the PiCode changes: the model selector, the
+removal of the Copilot paywall, sessions). The multi-harness service
+(`src/vs/platform/agentHost/`) provides the chat-addressed orchestration, and
+`extensions/picode` — the connector, compiled by phase 2 — contributes the providers and
+models surface. The bridge that binds a chat session to the pi runtime is the layer's
+open work; the task board tracks it ([Roadmap and Known State](Roadmap-and-Known-State)).
 
-- `@pi` is the **default chat participant** of the editor's own Chat, with
-  ask/agent/edit modes.
-- Pi runs **inside the core**, split by a technical boundary:
-  - `src/vs/platform/agentHost/node/pi/` — the agent host: opens a Pi session
-    and translates what the agent says and does into what the editor
-    understands. This is the core process that genuinely has Node, and the
-    same slot VS Code uses for its other agents.
-  - `picode-source/extensions/picode/` — the **connector**: provider catalog,
-    models, keys, profile. A built-in extension compiled with the editor. It
-    draws nothing; anything needing UI goes to the core.
-- Integration speaks Pi two ways: **RPC** (`pi --mode rpc`, JSONL with strict
-  LF-only framing — Node's `readline` is not protocol-compliant because U+2028/
-  U+2029 are legal inside JSON strings; [ADR-005](Decisions-Log#adr-005)) for
-  the session, and the **Pi CLI** for what the protocol does not expose
-  (package management, Gentle AI status).
-- Editor **MCP servers are bridged into Pi** as custom tools invoked through
-  the editor, so editor permissions and confirmations apply. No second MCP UI.
+pi is spoken to two ways, and the contract below is the stable part of this layer:
+**RPC** (`pi --mode rpc`, JSONL over stdin/stdout) for the session, and the **CLI** of
+the *active runtime* for everything the protocol does not expose — package management
+(`pi install`, `remove`, `update`, `list`) and Gentle AI's own surface (`review mode`,
+`telemetry`, `doctor`).
 
-The retired webview panel (`extensions/picode-pi-chat`) lives on only until its
-migration into the core finishes; its material is archived in `legacy/`.
+**Framing (strict).** Records are delimited by LF (`\n`) **only**. Unicode line
+separators (`U+2028`, `U+2029`) are legal inside JSON strings, so Node's `readline` is
+*not* protocol-compliant and is not used: the client splits the byte stream itself.
 
-## Layer 4 — the experience
+**Commands** (host → agent): `prompt` (with `streamingBehavior` when busy), `abort`,
+`new_session`, `get_state`, `get_commands`, `get_available_models`/`set_model`/
+`cycle_model`, `set_thinking_level`/`cycle_thinking_level`/
+`get_available_thinking_levels`. `set_model` needs both halves of the reference
+(`provider` + `modelId`); a bare `model` field is rejected ([ADR-007](Decisions-Log#adr-007)).
+The reasoning picker offers what `get_available_thinking_levels` returns rather than the
+full enum.
 
-- **Portable profile**: `data/` beside the executable — user data, extensions,
-  and the Pi profile. Disposable by design; the cloud-sync unit later.
-- **Nothing is written outside the profile.** Reading an external Pi profile
-  is an offered option, never automatic.
-- **English product copy**, always; other languages are language packs keyed
-  over the English source ([ADR-012](Decisions-Log#adr-012)).
+**Events** (agent → host): `agent_start`, `agent_end`, `agent_settled`,
+`turn_start`/`turn_end`, `message_start`/`message_end`, `message_update`,
+`tool_execution_*`, `queue_update`, `compaction_*`, `auto_retry_*`, `extension_error`.
+
+`message_update` is **delta-only**: the client assembles live text from `contentIndex` +
+`delta` and treats `message_end` as the authoritative final state. **Usage is per
+message, never a total**: tokens and cost arrive on each assistant message, the panel
+sums them from `message_end` records, and the context size is the *last* turn's figure
+rather than a sum, because a window's fullness is not cumulative.
+
+### Layer 4 — Experience
+
+`distribution/product-delta.json` carries the identity and version — one home, applied
+by the build so the compiled editor and the released one cannot disagree.
+`distribution/settings.json` are the first-run defaults, copied only when the user has
+no settings of their own. The profile is portable and disposable. The updater reads the
+static feed produced by `dev/update-feed.mjs` (layout in `updates/README.md`); the
+in-product update URL of the upstream tree stays empty.
+
+## Testing
+
+The connector (`extensions/picode`) keeps hermetic suites for the parts that can be
+wrong without an editor: the runtime resolver, the `pi list` parser, the usage
+arithmetic, the context block. The editor's own behaviour is verified by reading what it
+writes — the log directory it chose, the extension activation line, the output channel —
+because a passing unit test says nothing about whether the editor loads the result.
+
+## Language
+
+All user-facing copy is **English**: the editor, the chat, notifications, command
+titles, setting descriptions and the labels shown for pi's tools. Code, comments, commit
+messages and diagnostic output stay English as well. The conversation with the owner is
+**Spanish**, and so are the records that are his — `AGENTS.md` (his own words) and the
+papers in `odd/tasks/`. Other languages are reached later through **language packs**, a
+separate layer over the shipped text, never a translation of the sources in place
+([ADR-012](Decisions-Log#adr-012)).
 
 ## Non-goals
 
-- A custom language server for Pi.
-- Our own agent loop — Pi owns agent behaviour; PiCode owns the surface.
-- Reimplementing OAuth, providers, skills or the orchestrator.
-- Reimplementing what the editor gives for free (native pickers, keyboard
-  handling, accessibility).
+- Patching a minified core: changes are made in the source tree and compiled.
+- A custom language server for pi.
+- Implementing our own agent loop: pi owns agent behaviour, PiCode owns the surface
+  around it.
+- Shipping weight without a user-facing reason: the lightweight cut is doctrine, and a
+  folder under `extensions/` needs a justification to exist.
 
 ---
-Next: [The Patch System](The-Patch-System) · [Decisions Log](Decisions-Log)
+Related: [Building PiCode](Building-PiCode) · [CI and Releases](CI-and-Releases) ·
+[Decisions Log](Decisions-Log)

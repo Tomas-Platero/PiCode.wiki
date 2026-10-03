@@ -20,6 +20,7 @@ already there. No setup ceremony, no Copilot anywhere.
 | installing it | [Getting PiCode](Getting-PiCode) |
 | going from first launch to a working agent | [First Run and the Wizard](First-Run-and-the-Wizard) |
 | connecting models or providers | [Pi Inside — Providers](Pi-Inside) |
+| syncing your setup across machines | [Cloud Sync](Cloud-Sync) |
 | curious how it is assembled | [Architecture](Architecture) |
 | contributing to the distribution | [Building PiCode](Building-PiCode) |
 | touching editor behaviour | [Building PiCode](Building-PiCode) |

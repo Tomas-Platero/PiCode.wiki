@@ -33,19 +33,24 @@ There are two workflows:
 The release procedure and its rules are also documented in the repository's release
 guide; the workflow carries them inside so they cannot be executed wrong:
 
-1. The version lives **only** in `distribution/product-delta.json → set.version`; the
-   tag must match it. The release workflow **reads the version from
-   `distribution/product-delta.json` before tagging**.
+1. The version lives **only** in `distribution/product-delta.json`. The tag
+   matches `set.picodeVersion` — PiCode's number, the one a release is named
+   after. The release workflow **reads `set.version`** (the editor's number)
+   from that file before tagging.
 2. The new version must be **strictly greater** than the last published release
    (numeric comparison per segment).
 3. The feed's commit is read from the **built** `product.json`, not from HEAD.
 4. The feed is generated with `dev/update-feed.mjs --target archive --platform win32
    --arch x64` and `--installed <previous version>`; **`--force` is never passed** — if
    the generator refuses, the release stops.
-5. The feed is committed to `master` (ephemeral `feed-ship` branch → push), verified
-   against `raw.githubusercontent.com` until seen live (10 tries of 20 s, with CDN cache
-   busting), and the job summary warns if the repository is still **private** — the feed
-   only reaches users while the repository is public.
+5. The feed is landed on the channel branch **through a pull request**: the
+   workflow pushes a throwaway `feed-ship-v<picodeVersion>` branch built from
+   that branch, opens the PR and merges it at once (branch rules require a PR
+   on every branch, and the GitHub Actions app cannot be a bypass actor here).
+   Then it verifies the feed against `raw.githubusercontent.com` until seen
+   live (10 tries of 20 s, with CDN cache busting), and the job summary warns
+   if the repository is still **private** — the feed only reaches users while
+   the repository is public.
 
 The zip is made with 7-Zip, excluding `data/` (the portable profile is not product).
 The zip is also uploaded as a run artifact for debugging without downloading the release.
@@ -54,10 +59,14 @@ The zip is also uploaded as a run artifact for debugging without downloading the
 
 1. Bump the version in `distribution/product-delta.json → set.version` (strictly greater
    than the last one).
-2. Commit, push, and tag: `git tag v<version> && git push origin master --tags`. The
-   workflow does the rest: release + zip + SHA-256 + feed on `master`.
-3. The run summary (Actions → Release → summary) carries the version, the commit, the
-   SHA-256, the release and feed URLs, and the visibility warning if applicable.
+2. Land it the way every change lands now: commit on a branch, open a pull
+   request and merge it — direct pushes to branches are disabled.
+3. Tag and push the tag: `git tag v<version> && git push origin v<version>`.
+   Tags are not branches, so the tag goes straight up. The workflow does the
+   rest: release + zip + SHA-256 + feed on the channel branch.
+4. The run summary (Actions → Release → summary) carries the version, the
+   commit, the SHA-256, the release and feed URLs, and the visibility warning
+   if applicable.
 
 The **manual path** (running the same steps by hand) stays valid as a fallback — for
 example if Actions is unavailable; the rules are the same.

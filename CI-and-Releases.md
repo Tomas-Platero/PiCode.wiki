@@ -59,8 +59,9 @@ The zip is also uploaded as a run artifact for debugging without downloading the
 
 1. Bump the version in `distribution/product-delta.json → set.version` (strictly greater
    than the last one).
-2. Land it the way every change lands now: commit on a branch, open a pull
-   request and merge it — direct pushes to branches are disabled.
+2. Land it: commit on a branch, open a pull request and merge it. Direct
+   pushes to branches are disabled for contributors; repository admins keep
+   a bypass.
 3. Tag and push the tag: `git tag v<version> && git push origin v<version>`.
    Tags are not branches, so the tag goes straight up. The workflow does the
    rest: release + zip + SHA-256 + feed on the channel branch.

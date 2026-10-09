@@ -1,58 +1,79 @@
-# Getting PiCode
+# 📥 Getting PiCode
 
 Two ways in, for two different people.
 
-## 1. To use it: download a release
+## To use it: download a release
 
-Go to [Releases](https://github.com/Tomas-Platero/PiCode/releases) and take the
-file for your platform:
+Go to [Releases][releases] and take the file for your platform:
 
 | File | What it is |
 | --- | --- |
-| `PiCode-<ver>-win-x64.zip` | Windows portable — unzip anywhere, run `PiCode.exe` |
-| `PiCode-<ver>-win-x64-setup.exe` | Windows installer (Inno Setup) |
-| `PiCode-<ver>-linux-x64.tar.gz` | Linux portable |
-| `PiCode-<ver>-linux-x64.deb` / `.rpm` | Linux installers |
-| `SHA256SUMS.txt` | checksums of all of the above |
+| `...-setup.exe` | Windows installer (Inno Setup) |
+| `...<version>.zip` | Windows portable — unzip, run `PiCode.exe` |
+| `PiCode-linux-x64-...` | Linux builds follow the same path |
+| `SHA256SUMS.txt` | checksums of everything above |
 
-**Verify the checksum before first run.** Windows binaries are currently
-unsigned, so SmartScreen will warn once (*More info → Run anyway*). That is
-expected — see [CI and Releases](CI-and-Releases#signing-and-runner-notes).
+**Verify the checksum before the first run.** Windows binaries are
+unsigned today, so SmartScreen warns once (*More info → Run anyway*).
+That is expected, not tampering — see
+[CI and Releases](CI-and-Releases).
 
-Portable mode: on first run PiCode creates a `data/` folder next to the
-executable — user data, extensions, sessions, cache, the Pi profile. **Nothing
-is written to your `%APPDATA%` or `~/.pi`.** Deleting `data/` gives you a clean
-PiCode; copying it moves your whole PiCode to another machine.
+### Portable mode
 
-No profile travels inside the archive itself: fresh ZIP, fresh start. Continue
-with [First Run and the Wizard](First-Run-and-the-Wizard).
+On the first run PiCode creates a `data/` folder next to the executable:
+user data, extensions, sessions, cache and the Pi profile.
+**Nothing is written to `%APPDATA%`.**
 
-## 2. To work on it: clone, build, done
+- Delete `data/` → you get a clean PiCode.
+- Copy it → your whole PiCode moves to another machine.
 
-The repository carries **PiCode's own source tree**: `picode-source/` is the
-VS Code-derived editor with every PiCode change committed as code, versioned right here.
-There is nothing to download and nothing to apply — clone this repository and compile:
+No profile travels inside the archive itself: fresh ZIP, fresh start.
+Continue with [First Run and the Wizard](First-Run-and-the-Wizard).
 
-- Clone the repository and run `./dev/build.sh` (from Git Bash on Windows). Warm builds
-  take a few minutes; `./dev/build.sh -o` checks the tree in seconds without compiling.
-- Releases are produced by exactly this build — what you compile is what ships.
-- Changing editor behaviour means writing TypeScript in `picode-source/` and committing
-  it, like any other change.
+## Choosing a channel
 
-The full dependencies, the five build phases and the GUI alternative are in
-[Building PiCode](Building-PiCode).
+Three channels share the same code, each on its own branch:
 
-If you plan to contribute, read [CONTRIBUTING.md](https://github.com/Tomas-Platero/PiCode/blob/main/CONTRIBUTING.md)
-first — it names the rules that have burned the project before.
+| Channel | Branch | Version looks like | For |
+| --- | --- | --- | --- |
+| **Stable** | `master` | `0.2.1` | everyday use |
+| **Beta** | `beta` | `0.2.1-beta` | early access |
+| **Experimental** | `experimental` | `0.2.1-experimental` | freshest work |
+
+Each channel publishes its own update feed and the editor offers the
+update when one appears. Switching channel means installing that
+channel's release; the editor follows the feed of the build you run.
+
+## To work on it: clone and build
+
+The repository carries PiCode's own source tree: `picode-source/` is the
+VS Code-derived editor with every PiCode change committed as code.
+Nothing is downloaded and nothing is patched — clone and compile:
+
+```bash
+./dev/build.sh      # full chain, dependencies installed once
+./dev/build.sh -o   # fast check — nothing installed or compiled
+```
+
+Releases are produced by exactly this build: what you compile is what
+ships. The full dependency list, the five build phases and the GUI
+alternative are in [Building PiCode](Building-PiCode). If you plan to
+contribute, read [CONTRIBUTING.md][contrib] first — it names the rules
+that have burned the project before.
 
 ## Troubleshooting the first run
 
 | Symptom | Meaning |
 | --- | --- |
-| SmartScreen warning (Windows) | the binary is unsigned; verify checksum, run anyway |
-| No update check ever happens | by design — the in-product updater is disabled so the built tree cannot be silently replaced |
-| `Language model unavailable` in chat | no provider connected yet — connect one in the wizard or [Pi Inside](Pi-Inside) |
-| A theme cannot install | it exists only on the Microsoft Marketplace; this editor installs from Open VSX |
+| SmartScreen warning | the binary is unsigned; verify the checksum, run anyway |
+| No update check ever happens | by design — the in-product updater is off so a build cannot be silently replaced |
+| `Language model unavailable` | no provider connected yet — connect one in setup or in [Pi Inside](Pi-Inside) |
+| A theme cannot install | it exists only on the Microsoft Marketplace; PiCode installs from Open VSX |
+
+More in [Troubleshooting](Troubleshooting).
 
 ---
 Next: [First Run and the Wizard](First-Run-and-the-Wizard)
+
+[releases]: https://github.com/Tomas-Platero/PiCode/releases
+[contrib]: https://github.com/Tomas-Platero/PiCode/blob/master/CONTRIBUTING.md

@@ -1,50 +1,57 @@
-# First Run and the Wizard
+# 🪄 First Run and the Wizard
 
-First launch of PiCode shows a welcome page with the PiCode mark and a
-**three-step setup wizard**, all inside the editor — no terminal step is
-required to reach a working agent.
+The first launch shows a welcome page with the PiCode mark and a short
+setup flow — all inside the editor, with no terminal step required to
+reach a working agent.
 
-## The steps
+## The five steps
 
-1. **Choose the Pi runtime.**
-   - **Internal Pi** (the default and the normal choice): a Pi installed by
-     PiCode, with its profile inside PiCode's own `data/`. Installed and
-     updated from the editor; nobody installs or configures anything by hand.
-   - **External Pi**: connect to a Pi that already lives on your machine, to
-     use its data where it is. Nothing is ever written to it by PiCode.
-2. **Connect a provider and pick a model.** The list shows the subscriptions
-   Pi knows how to connect with OAuth (ChatGPT, Claude Pro/Max, Copilot, Grok,
-   Kimi, Meta, OpenRouter, Radius…), ordered by the most used, plus a form for
-   declaring a compatible endpoint with an API key. OAuth flows are Pi's own —
-   browser return, device code for Meta, GitHub Enterprise domains — shown as
-   editor dialogs.
-3. **Turn Gentle AI on** (optional but intended) and **choose a theme** from
-   the gallery with live previews.
+Every step can be skipped, and each choice is an ordinary setting you
+can change later.
 
-Importing an existing external profile is offered as a step with counts (what
-will come in: packages, skills, MCPs, sessions). **Credential import is
-unchecked by default** and asks for its own confirmation.
+1. **Sign in.** The PiCode Account, used for cloud sync. Skip it and
+   everything keeps working locally.
+2. **Choose the pi.**
+   - **Built-in pi** (recommended): installed by PiCode, with its
+     profile inside PiCode's `data/`. Updated from the editor — nobody
+     installs or configures anything by hand.
+   - **Your installed pi**: connect to a pi that already lives on your
+     machine, to use its data where it is. PiCode never writes to it.
+3. **Provider & model.** Pick a subscription (ChatGPT, Claude, Copilot,
+   Grok, Kimi, Meta, OpenRouter…) or declare a compatible endpoint with
+   an API key, then choose the default model. The OAuth flows are Pi's
+   own, shown as editor dialogs.
+4. **Packages** (optional). Browse what is installed and the gallery,
+   and install what you want.
+5. **Theme.** A gallery with real previews: hover to try one on, click
+   to keep it.
+
+Importing an existing external profile is offered with counts — what
+would come in: packages, connections, skills and conversations.
+**Credential import is unchecked by default** and asks for its own
+confirmation.
 
 ## What the welcome page removes
 
-The stock VSCodium first-run noise — Start page, Recent announcements, the
-Copilot-era banners — is patched out. If you skip the wizard it can be re-run;
-the choices are ordinary settings afterwards.
+The stock VSCodium first-run noise — the Start page, recent
+announcements, the Copilot-era banners — is gone. If you skip the flow,
+run **PiCode: Set up PiCode** to bring it back.
 
 ## After the wizard
 
 - The editor's Chat is the surface. Type `@pi` and ask.
-- Pi's settings live under the editor's settings tree, in the product's own
-  nodes (`PiCode`, `Settings`, `Providers`) — there is no separate PiCode
-  settings page, by design.
-- Everything the wizard wrote lives in `data/`. That folder is the unit that
-  will sync to the cloud when sync ships.
+- Pi's settings live under the editor's settings tree, in the product's
+  own nodes. There is no separate PiCode settings page, by design.
+- Everything the wizard wrote lives in `data/`. That folder is what
+  cloud sync will upload as one unit.
 
 ## Honest status note
 
-The wizard is shipped and works through its rounds; the pieces that read state
-*back* from the core (skill/agent discovery wiring, the status view) are still
-closing. See [Roadmap and Known State](Roadmap-and-Known-State).
+The wizard ships and works through its rounds. The pieces that read
+state *back* from the core — skill and agent discovery, the status view
+— are still closing. See
+[Roadmap and Known State](Roadmap-and-Known-State).
 
 ---
-Next: [Pi Inside](Pi-Inside) · [Gentle AI and ODD](Gentle-AI-and-ODD)
+Next: [Pi Inside](Pi-Inside) ·
+[Gentle AI and ODD](Gentle-AI-and-ODD)

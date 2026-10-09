@@ -125,7 +125,7 @@ Still legitimately upstream's, and staying so:
 
 ## Licensing
 
-- **PiCode itself: MIT** — Copyright (c) 2026 Tomás Platero ([LICENSE](https://github.com/Tomas-Platero/PiCode/blob/main/LICENSE)).
+- **PiCode itself: MIT** — Copyright (c) 2026 Tomás Platero ([LICENSE](https://github.com/Tomas-Platero/PiCode/blob/master/LICENSE)).
 - Upstreams, all MIT, all preserved: **VS Code** (microsoft/vscode), **Pi**
   (earendil-works/pi), **Gentle AI** and **Engram** (Gentleman-Programming).
 - PiCode is **not** an official distribution of VS Code, Pi or Gentle AI.

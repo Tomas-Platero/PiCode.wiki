@@ -1,52 +1,119 @@
-# PiCode Wiki
+# 🧠 PiCode
 
-**A VSCodium distribution built from source, with the Pi coding agent and Gentle
-AI inside the editor core — not as something you install afterwards.**
+**An agentic code editor with its own AI inside — not an assistant you
+install afterwards.**
 
-PiCode is free and complete: no feature is held back, and nothing it does needs
-a server. Opening it means opening a working agentic environment: `@pi` in the
-editor's own chat, providers connected from settings, memory and skills
-already there. No setup ceremony, no Copilot anywhere.
+PiCode is a free, open-source editor built from the VS Code source, with
+the [Pi][pi] coding agent and the [Gentle AI][gentle] workflow harness
+living in the editor core. Open it, connect a provider, and the agent is
+already there: the chat, your providers, your memory and your skills.
 
-> This wiki is maintained in the repository under `wiki/`. It is the public
-> synthesis; the internal papers under `docs/` and the feature records under
-> `odd/tasks/` remain the sources it is written from.
+> **Free and complete.** No feature is held back and nothing needs a
+> server. The paid part is cloud sync of your profile — never a locked
+> feature.
 
-## Where to go
+## ⚡ The 30-second version
 
-| You are… | Read |
+1. **Download** a release and unzip it (Windows today; Linux alongside).
+2. **Open it.** Setup takes five short steps — sign in, choose the pi,
+   connect a provider, pick packages, choose a theme. Every step can be
+   skipped.
+3. **Type `@pi` in the editor's chat** and ask it to do something.
+
+Your whole setup lives in a `data/` folder beside the executable. Delete
+that folder and PiCode is clean; copy it and your setup moves with you.
+
+## 📥 Get it
+
+Three channels share the same code, each on its own branch with its own
+update feed:
+
+| Channel | For | Branch | Feed |
+| --- | --- | --- | --- |
+| **Stable** | everyday use, recommended | `master` | `updates/stable` |
+| **Beta** | early access to what is coming | `beta` | `updates/beta` |
+| **Experimental** | the freshest work, may break | `experimental` | `updates/experimental` |
+
+[Download the latest release][releases] ·
+[Choose a channel][download] ·
+[Verify your download](Getting-PiCode)
+
+## 🌟 What you get
+
+- 💬 **AI chat, built in.** Streaming answers, tools, reasoning and your
+  project's context, right in the editor. It reads your code, edits files
+  and runs commands — and asks before it does.
+- 🔌 **Your AI providers.** Connect with an API key or a subscription
+  (ChatGPT, Claude, Copilot, Grok, Kimi, Meta, OpenRouter…), or declare
+  a compatible endpoint. Pick the model per conversation.
+- 🚀 **First-run setup.** Five short steps from a fresh install to a
+  working agent. Change any of it later.
+- 🎨 **Themes.** A gallery that shows each theme's real colours, read
+  from the theme itself: hover to try it on, click to keep it.
+- 🧩 **MCP servers in one place.** Add, edit, switch off or remove the
+  agent's external tools. pi calls them through the editor, so its
+  confirmations and permissions apply.
+- 📊 **A status panel that tells the truth.** Which pi is answering, its
+  version, your providers, every MCP server and its state, the model and
+  thinking level in use, what the session has cost.
+- 🗂️ **Sessions.** Every conversation is kept per project. Search them,
+  reopen them, read any transcript.
+- ☁️ **PiCode Account.** Sign in and your settings, extensions, AI
+  configuration and your agent's memory follow you to any machine —
+  encrypted in transit and at rest.
+
+## 🗺️ Where to go
+
+| You want to… | Read |
 | --- | --- |
-| evaluating whether to use it | [What PiCode Is](What-PiCode-Is) |
-| installing it | [Getting PiCode](Getting-PiCode) |
-| going from first launch to a working agent | [First Run and the Wizard](First-Run-and-the-Wizard) |
-| connecting models or providers | [Pi Inside — Providers](Pi-Inside) |
-| syncing your setup across machines | [Cloud Sync](Cloud-Sync) |
-| curious how it is assembled | [Architecture](Architecture) |
-| contributing to the distribution | [Building PiCode](Building-PiCode) |
-| touching editor behaviour | [Building PiCode](Building-PiCode) |
-| wondering why a decision looks odd | [Decisions Log](Decisions-Log) |
-| hitting a build/CI failure | [CI and Releases](CI-and-Releases) |
-| looking for a term (host, harness, pin, delta…) | [Glossary](Glossary) |
-| wanting to know what is real today vs planned | [Roadmap and Known State](Roadmap-and-Known-State) |
+| See whether it is for you | [What PiCode Is](What-PiCode-Is) |
+| Install or update it | [Getting PiCode](Getting-PiCode) |
+| Reach a working agent | [Set up PiCode](First-Run-and-the-Wizard) |
+| Connect a provider or model | [Pi Inside](Pi-Inside) |
+| Sync across machines | [Cloud Sync](Cloud-Sync) |
+| Fix something | [Troubleshooting](Troubleshooting) |
+| Ask a common question | [FAQ](FAQ) |
+| Build or contribute | [Building PiCode](Building-PiCode) |
+| Understand the design | [Architecture](Architecture) |
+| Look up a term | [Glossary](Glossary) |
 
-## The three projects it stands on
+## 🧩 The pieces it stands on
 
-| Project | What it brings |
-| --- | --- |
-| [VSCodium](https://github.com/VSCodium/vscodium) / [VS Code](https://github.com/microsoft/vscode) | The editor itself — MIT source, no Microsoft branding |
-| [Pi](https://pi.dev) (`@earendil-works/pi-coding-agent`) | The coding agent: loop, tools, providers, models, packages, skills |
-| [Gentle AI](https://github.com/Gentleman-Programming/gentle-ai) + [Engram](https://github.com/Gentleman-Programming/engram) | Persistent memory, curated skills, and the ODD/SDD workflow harness |
+- **[VSCodium][vscodium] / [VS Code][vscode]** — the editor itself. MIT
+  source, rebranded, with Copilot and telemetry taken out.
+- **[Pi][pi]** — the coding agent: its loop, tools, providers, models,
+  packages and skills.
+- **[Gentle AI][gentle] + [Engram][engram]** — persistent memory, curated
+  skills and the ODD workflow harness.
 
-All three are MIT-licensed. See [Distribution and Licensing](Distribution-and-Licensing).
+All three are MIT-licensed. PiCode is an independent project, not an
+official distribution of any of them.
 
-## Quick facts
+## 📊 Quick facts
 
-- **Current release:** `v0.1.2` — Windows portable + installer, Linux portable +
-  `.deb`/`.rpm`, all with `SHA256SUMS.txt`.
-- **Built on:** VS Code `1.135.0` (pinned in `upstream/stable.json`) — the source is
-  PiCode's own, versioned in the repository — with pi `0.87.1` pinned in
-  `distribution/runtime.json`.
-- **Platforms:** Windows x64 (primary), Linux x64. macOS refuses with an
-  explicit message.
-- **License:** MIT. The product speaks English; other languages come through
-  language packs.
+- **Current release:** PiCode `0.2.1`, on three channels.
+- **Editor base:** built from the VS Code source. The editor reports
+  `1.141.1` so extensions keep installing; the source descends from
+  VS Code `1.135.0`.
+- **Bundled agent:** Pi `1.1.0`, pinned and installed from inside the
+  editor.
+- **Platforms:** Windows x64 and Linux x64. macOS is refused with a
+  clear message.
+- **License:** MIT. The product speaks English; other languages arrive
+  later as language packs.
+
+---
+
+This wiki is the public synthesis. Its sources are the repository's
+[`docs/`][docs] papers and the feature records under
+[`odd/tasks/`][tasks]; when they disagree, they win.
+
+[pi]: https://pi.dev
+[gentle]: https://github.com/Gentleman-Programming/gentle-ai
+[engram]: https://github.com/Gentleman-Programming/engram
+[vscode]: https://github.com/microsoft/vscode
+[vscodium]: https://github.com/VSCodium/vscodium
+[releases]: https://github.com/Tomas-Platero/PiCode/releases
+[download]: https://www.getpicode.app/#download
+[docs]: https://github.com/Tomas-Platero/PiCode/tree/master/docs
+[tasks]: https://github.com/Tomas-Platero/PiCode/tree/master/odd/tasks

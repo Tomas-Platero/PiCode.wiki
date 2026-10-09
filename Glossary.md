@@ -24,5 +24,21 @@ upstream, the PiCode sense is the one below.
 | **Open VSX** | The extension gallery this editor may install from; the Microsoft Marketplace is not licensed for third-party builds. |
 | **Legacy panel** | The retired webview surface (`extensions/picode-pi-chat`): removed by the owner's decision on 2026-09-27. Its replacement is the **native chat modified in the core** (`src/vs/workbench/contrib/chat/**` plus `src/vs/platform/agentHost/`). |
 
+## Two version numbers, on purpose
+
+`distribution/product-delta.json` carries two, because they do two jobs:
+
+- **`set.version`** — the **editor's** number. It keeps the VS Code shape
+  so extensions keep installing (today `1.141.1`), and it is what the
+  updater compares. The source descends from VS Code `1.135.0`; the
+  number is bumped so extension engines that ask for `^1.x` are not
+  refused.
+- **`set.picodeVersion`** — **PiCode's** number. It names the release
+  (`0.2.1`), its tag and its download file.
+
+What you read in the interface is PiCode's; what the updater compares is
+the editor's. VSCodium and Cursor do the same. The full reasoning is in
+`odd/tasks/picode-versionado.md`.
+
 Related: [What PiCode Is](What-PiCode-Is) · [Building PiCode](Building-PiCode)
 · [Decisions Log](Decisions-Log)

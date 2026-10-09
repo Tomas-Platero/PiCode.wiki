@@ -2,7 +2,7 @@
 
 Honesty first: this page distinguishes **shipped and observed** from
 **shipped-but-unverified** from **planned**. The authoritative internal list is
-[`docs/TAREAS.md`](https://github.com/Tomas-Platero/PiCode/blob/main/docs/TAREAS.md)
+[`docs/TAREAS.md`](https://github.com/Tomas-Platero/PiCode/blob/master/docs/TAREAS.md)
 (Spanish); this is its public mirror, and when the two disagree, the internal one wins.
 
 **The shape of the world changed on 2026-09-27**: the editor tree is no longer produced

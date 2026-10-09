@@ -2,7 +2,7 @@
 
 The ADRs constrain the shape of the product. Full text with context,
 consequences, rejected alternatives and **reversal triggers** lives in
-[`docs/DECISIONS.md`](https://github.com/Tomas-Platero/PiCode/blob/main/docs/DECISIONS.md).
+[`docs/DECISIONS.md`](https://github.com/Tomas-Platero/PiCode/blob/master/docs/DECISIONS.md).
 This is the index, because several decisions look counter-intuitive until you
 read the reason.
 
@@ -90,5 +90,5 @@ make for its users. The owner's correction of 2026-09-25 is quoted verbatim in
 
 ---
 The precedence between papers is documented in
-[`docs/README.md`](https://github.com/Tomas-Platero/PiCode/blob/main/docs/README.md):
+[`docs/README.md`](https://github.com/Tomas-Platero/PiCode/blob/master/docs/README.md):
 the owner's words beat everything; then the task list; then the why-papers.

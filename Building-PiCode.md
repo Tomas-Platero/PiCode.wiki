@@ -25,7 +25,7 @@ day the tree is versioned in this repository:
 - `upstream/stable.json` remains as the record of provenance.
 
 Because Microsoft's source now lives **inside this repository**, the rule of
-[CONTRIBUTING.md](https://github.com/Tomas-Platero/PiCode/blob/main/CONTRIBUTING.md)
+[CONTRIBUTING.md](https://github.com/Tomas-Platero/PiCode/blob/master/CONTRIBUTING.md)
 moved up a level: this repository must **not** be pushed to a public origin. Publishing
 it is exclusively the owner's decision.
 

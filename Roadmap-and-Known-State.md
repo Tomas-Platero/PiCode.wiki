@@ -6,7 +6,7 @@ Honesty first: this page distinguishes **shipped and observed** from
 (Spanish); this is its public mirror, and when the two disagree, the internal one wins.
 
 **The shape of the world changed on 2026-09-27**: the editor tree is no longer produced
-by a build step — `picode-source/` **is PiCode's source**, versioned in the repository,
+by a build step — the repository **is PiCode's source**, versioned in the repository,
 and the retired patch machinery was deleted by the owner's decision (its cleanup and the
 legacy quarantine are **done**). Since 2026-09-29 the product also ships under the
 **lightweight cut**: ten extension folders removed (test-only suites, mermaid preview,
@@ -16,8 +16,8 @@ and a folder under `extensions/` needs a justification to exist.
 
 ## Shipped and verified
 
-- **The tree is the source**: full builds from `picode-source/` end in `PiCode.exe`,
-  with VS Code `1.135.0` pinned in `upstream/stable.json`; ~3–4 minute warm builds via
+- **The tree is the source**: full builds from the repository end in `PiCode.exe`,
+  with VS Code `1.135.0` pinned in `host/upstream/stable.json`; ~3–4 minute warm builds via
   the esbuild route, CI and releases on GitHub.
 - **Copilot out of the chat** (two real causes found in real logs) and out of the model
   selector (strings verified zero in the built editor).
@@ -37,7 +37,7 @@ and a folder under `extensions/` needs a justification to exist.
 - **The VS Code Agents window out**: its six actions unregistered (button, menu entry,
   shortcut, palette commands, welcome banner, tips).
 - **English product copy** swept clean; the sweep verified against the built editor.
-- **The connector** (`picode-source/extensions/picode`, ~5,400 lines in 24 files,
+- **The connector** (`extensions/picode`, ~5,400 lines in 24 files,
   built-in): pi's model provider for the native chat, the `@pi` participant, MCP tools,
   an assistant, profile import and themes; **158 connector tests green**, core typecheck
   at zero errors.
@@ -93,7 +93,7 @@ What is **not finished** (sizes from the internal board — 🟢 small, 🟡 med
 - Windows binaries **unsigned** → SmartScreen warning on first run.
 - Interactive surfaces have **no automated coverage**; every *decision* around them is
   tested, clicks are checked by hand.
-- **macOS** is not wired; **ARM** targets are not wired.
+- **Linux, macOS and ARM** are not supported: PiCode builds for Windows only.
 - A theme that exists **only** on the Microsoft Marketplace cannot install (Open VSX is
   the licensed gallery).
 - The managed pi runtime installs **on demand** (~410 MB) — first use takes time and
@@ -102,4 +102,4 @@ What is **not finished** (sizes from the internal board — 🟢 small, 🟡 med
 ---
 The defects found on the way (including by independent review passes) are not hidden
 here; each has its record in
-[`odd/tasks/`](https://github.com/Tomas-Platero/PiCode/tree/main/odd/tasks).
+the [decision records](https://github.com/Tomas-Platero/PiCode/blob/master/docs/DECISIONS.md).

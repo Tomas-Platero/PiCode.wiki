@@ -29,8 +29,8 @@ as an opt-in transport).
 
 ## ADR-004
 **Windows first for the MVP.** The development machine is Windows; one
-platform validated before paying for multi-OS CI. Linux has since been wired
-end to end; macOS is explicitly refused by the build.
+platform validated before paying for multi-OS CI. Linux and macOS support were later dropped:
+PiCode builds for Windows only.
 
 ## ADR-005
 **Strict LF-only framing in the RPC client; `readline` is banned from the

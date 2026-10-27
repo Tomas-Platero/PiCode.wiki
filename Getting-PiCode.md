@@ -10,7 +10,6 @@ Go to [Releases][releases] and take the file for your platform:
 | --- | --- |
 | `...-setup.exe` | Windows installer (Inno Setup) |
 | `...<version>.zip` | Windows portable — unzip, run `PiCode.exe` |
-| `PiCode-linux-x64-...` | Linux builds follow the same path |
 | `SHA256SUMS.txt` | checksums of everything above |
 
 **Verify the checksum before the first run.** Windows binaries are
@@ -36,9 +35,9 @@ Three channels share the same code, each on its own branch:
 
 | Channel | Branch | Version looks like | For |
 | --- | --- | --- | --- |
-| **Stable** | `master` | `0.2.1` | everyday use |
-| **Beta** | `beta` | `0.2.1-beta` | early access |
-| **Experimental** | `experimental` | `0.2.1-experimental` | freshest work |
+| **Stable** | `master` | `0.3.1` | everyday use |
+| **Beta** | `beta` | `0.3.1-beta` | early access |
+| **Experimental** | `experimental` | `0.3.1-experimental` | freshest work |
 
 Each channel publishes its own update feed and the editor offers the
 update when one appears. Switching channel means installing that
@@ -46,13 +45,13 @@ channel's release; the editor follows the feed of the build you run.
 
 ## To work on it: clone and build
 
-The repository carries PiCode's own source tree: `picode-source/` is the
+The repository carries PiCode's own source tree: the repository itself is the
 VS Code-derived editor with every PiCode change committed as code.
 Nothing is downloaded and nothing is patched — clone and compile:
 
 ```bash
-./dev/build.sh      # full chain, dependencies installed once
-./dev/build.sh -o   # fast check — nothing installed or compiled
+./build/build.sh    # full chain, dependencies installed once
+./build/build.sh -o # fast check — nothing installed or compiled
 ```
 
 Releases are produced by exactly this build: what you compile is what

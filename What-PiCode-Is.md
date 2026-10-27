@@ -47,7 +47,7 @@ cloud sync of that folder, never a feature lock.
 - **Pin** — the exact upstream version PiCode is built and verified
   against.
 - **Delta** — the data file that describes PiCode's identity,
-  `distribution/product-delta.json`.
+  `product.json`.
 
 The full list is in the [Glossary](Glossary).
 

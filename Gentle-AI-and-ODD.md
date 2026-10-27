@@ -34,8 +34,7 @@ run it by default. Short form:
 3. **Resolve uncertainty** — one focused question only for a real product
    decision; research only for a named gap.
 4. **Classify** — small work stays small; substantial work gets tracked.
-5. **Track before the first write** — a feature document (`odd/tasks/<feature>.md`)
-   and a visible task list.
+5. **Track before the first write** — a visible task list.
 6. **Implement task by task** — delegate to subagents when the work crosses
    set triggers, commit each work unit, close each task with observed evidence.
 7. **Close** — report what is verified, what failed, what remains.
@@ -45,10 +44,9 @@ proposal → spec → design → tasks → apply → verify → archive, with ph
 and artifacts. In owner-facing text, "SDD" is never the name of the whole
 method — ODD is.
 
-The project's own record proves the loop: every non-trivial change to PiCode
-left a document in [`odd/tasks/`](https://github.com/Tomas-Platero/PiCode/tree/main/odd/tasks)
-with decisions, observed checks, defects found by independent review passes —
-including the embarrassing ones, deliberately kept.
+The project's own record shows the loop: the reasons behind every non-trivial change
+live in the [decision records](https://github.com/Tomas-Platero/PiCode/blob/master/docs/DECISIONS.md),
+with observed checks and the defects found by independent review passes.
 
 ## How the editor shows it
 

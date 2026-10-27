@@ -33,8 +33,7 @@ your whole setup moves; delete it and you get a clean PiCode.
 
 ## 🖥️ Which systems are supported?
 
-Windows x64 and Linux x64. macOS is refused with an explicit message.
-ARM targets are not wired yet.
+Windows x64 only. Linux, macOS and ARM are not supported.
 
 ## 🧬 Is this VS Code? Can I install Marketplace extensions?
 

@@ -7,9 +7,9 @@ upstream, the PiCode sense is the one below.
 | --- | --- |
 | **Host** | The agent that executes: **Pi**. PiCode ships an internal one; connecting to an external one is optional. Vocabulary fixed by the owner. |
 | **Harness** | The layer organizing work above the host: **Gentle AI** (`gentle-pi` package + `gentle-ai` Go CLI). Also internal by default. |
-| **Pin** | The exact upstream version the tree is verified against: `upstream/stable.json` records the VS Code commit `picode-source/` descends from. It moves by hand, via a merge — see [Building PiCode](Building-PiCode). |
-| **Product delta** | `distribution/product-delta.json` — the only source of PiCode's product identity (including the version): `set`, `unset`, `unsetNested`, `unsetArrayEntries`. Data, applied to `picode-source/product.json` by `distribution/apply-product-delta.mjs` in phase 1 of the build. |
-| **Source tree** | `picode-source/` — PiCode's own source: the VS Code-derived editor with every PiCode change committed as code, versioned in the repository. Nothing is downloaded and nothing is applied; a newer VS Code arrives as a merge against this tree. |
+| **Pin** | The exact upstream version the tree is verified against: `host/upstream/stable.json` records the VS Code commit the tree descends from. It moves by hand, via a merge — see [Building PiCode](Building-PiCode). |
+| **Product identity** | `product.json` at the repository root — the only source of PiCode's product identity (name, URLs, channel and version). The build seals the release channel into it and puts it back afterwards. |
+| **Source tree** | The repository itself — PiCode's own source: the VS Code-derived editor with every PiCode change committed as code. Nothing is downloaded and nothing is applied; a newer VS Code arrives as a merge against this tree. |
 | **Portable profile** | The `data/` folder beside the executable: user data, extensions, tmp, and the Pi profile. Disposable; the future cloud-sync unit. |
 | **Connector** | The built-in core extension `extensions/picode` (compiled by phase 2 of the build): pi's model provider, the `@pi` participant, MCP tools, profile import, themes. Draws no UI of its own — that is the rule. |
 | **Agent host** | The core process slot (`src/vs/platform/agentHost/`) where VS Code puts its agents; Pi enters it as an `IAgent` provider. |
@@ -26,19 +26,19 @@ upstream, the PiCode sense is the one below.
 
 ## Two version numbers, on purpose
 
-`distribution/product-delta.json` carries two, because they do two jobs:
+`product.json` carries two, because they do two jobs:
 
-- **`set.version`** — the **editor's** number. It keeps the VS Code shape
-  so extensions keep installing (today `1.141.1`), and it is what the
+- **`version`** — the **editor's** number. It keeps the VS Code shape
+  so extensions keep installing (today `1.142.2`), and it is what the
   updater compares. The source descends from VS Code `1.135.0`; the
   number is bumped so extension engines that ask for `^1.x` are not
   refused.
-- **`set.picodeVersion`** — **PiCode's** number. It names the release
-  (`0.2.1`), its tag and its download file.
+- **`picodeVersion`** — **PiCode's** number. It names the release
+  (`0.3.1`), its tag and its download file.
 
 What you read in the interface is PiCode's; what the updater compares is
 the editor's. VSCodium and Cursor do the same. The full reasoning is in
-`odd/tasks/picode-versionado.md`.
+[`docs/DISENO.md`](https://github.com/Tomas-Platero/PiCode/blob/master/docs/DISENO.md).
 
 Related: [What PiCode Is](What-PiCode-Is) · [Building PiCode](Building-PiCode)
 · [Decisions Log](Decisions-Log)

@@ -64,7 +64,7 @@ the gallery.
   memory pressure without printing "Killed". Stop it before building.
 - **`node --version` does not match `.nvmrc`** — the build expects the
   pinned Node version.
-- **Run `./dev/build.sh -o` first** — it checks the tree in seconds and
+- **Run `./build/build.sh -o` first** — it checks the tree in seconds and
   compiles nothing, which rules out most of the guesswork.
 
 The full dependency list and the build traps are in

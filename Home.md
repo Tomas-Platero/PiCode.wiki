@@ -8,6 +8,11 @@ the [Pi][pi] coding agent and the [Gentle AI][gentle] workflow harness
 living in the editor core. Open it, connect a provider, and the agent is
 already there: the chat, your providers, your memory and your skills.
 
+> **Powered by Gentle AI.** PiCode uses [Gentle AI][gentle] — its workflow (ODD),
+> its subagents and its review tools — and its [Engram][engram] memory, made by
+> [Gentleman Programming](https://github.com/Gentleman-Programming). Go star their
+> projects: a good part of what makes PiCode useful is theirs.
+
 > **Free and complete.** No feature is held back and nothing needs a
 > server. The paid part is cloud sync of your profile — never a locked
 > feature.
@@ -86,27 +91,25 @@ update feed:
 - **[Gentle AI][gentle] + [Engram][engram]** — persistent memory, curated
   skills and the ODD workflow harness.
 
-All three are MIT-licensed. PiCode is an independent project, not an
-official distribution of any of them.
+All three are MIT-licensed, and their licence notices ship with the editor.
+PiCode is an independent project, not an official distribution of any of them.
 
 ## 📊 Quick facts
 
-- **Current release:** PiCode `0.2.1`, on three channels.
+- **Current release:** PiCode `0.3.1`, on three channels.
 - **Editor base:** built from the VS Code source. The editor reports
-  `1.141.1` so extensions keep installing; the source descends from
+  `1.142.2` so extensions keep installing; the source descends from
   VS Code `1.135.0`.
-- **Bundled agent:** Pi `1.1.0`, pinned and installed from inside the
+- **Bundled agent:** Pi `1.4.0`, pinned and installed from inside the
   editor.
-- **Platforms:** Windows x64 and Linux x64. macOS is refused with a
-  clear message.
+- **Platforms:** Windows x64.
 - **License:** MIT. The product speaks English; other languages arrive
   later as language packs.
 
 ---
 
 This wiki is the public synthesis. Its sources are the repository's
-[`docs/`][docs] papers and the feature records under
-[`odd/tasks/`][tasks]; when they disagree, they win.
+[`docs/`][docs] papers and its decision records; when they disagree, they win.
 
 [pi]: https://pi.dev
 [gentle]: https://github.com/Gentleman-Programming/gentle-ai
@@ -116,4 +119,3 @@ This wiki is the public synthesis. Its sources are the repository's
 [releases]: https://github.com/Tomas-Platero/PiCode/releases
 [download]: https://www.getpicode.app/#download
 [docs]: https://github.com/Tomas-Platero/PiCode/tree/master/docs
-[tasks]: https://github.com/Tomas-Platero/PiCode/tree/master/odd/tasks

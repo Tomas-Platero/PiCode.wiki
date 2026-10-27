@@ -20,7 +20,7 @@ There are two workflows:
 
 - **Caches**: `node_modules` + the npm cache (the pi runtime's cache too) and the
   electron binary, keyed on `package-lock.json`. With a warm tree,
-  `dev/deps-current.mjs` skips the whole `npm ci` — the step that cost 5–8 minutes cold.
+  the build skips the whole `npm ci` — the step that cost 5–8 minutes cold.
 - **The esbuild route**: the product compile uses Microsoft's factory route, re-enabled
   (compiling `src/` in seconds, not minutes), with `tsgo` stitched into the prepack as
   the type-check gate.
@@ -33,14 +33,14 @@ There are two workflows:
 The release procedure and its rules are also documented in the repository's release
 guide; the workflow carries them inside so they cannot be executed wrong:
 
-1. The version lives **only** in `distribution/product-delta.json`. The tag
-   matches `set.picodeVersion` — PiCode's number, the one a release is named
-   after. The release workflow **reads `set.version`** (the editor's number)
+1. The version lives **only** in `product.json`. The tag
+   matches `picodeVersion` — PiCode's number, the one a release is named
+   after. The release workflow **reads `version`** (the editor's number)
    from that file before tagging.
 2. The new version must be **strictly greater** than the last published release
    (numeric comparison per segment).
 3. The feed's commit is read from the **built** `product.json`, not from HEAD.
-4. The feed is generated with `dev/update-feed.mjs --target archive --platform win32
+4. The feed is generated with the feed generator `--target archive --platform win32
    --arch x64` and `--installed <previous version>`; **`--force` is never passed** — if
    the generator refuses, the release stops.
 5. The feed is landed on the channel branch **through a pull request**: the
@@ -57,7 +57,7 @@ The zip is also uploaded as a run artifact for debugging without downloading the
 
 ## How a release is published
 
-1. Bump the version in `distribution/product-delta.json → set.version` (strictly greater
+1. Bump the version in `product.json` (`version` and `picodeVersion`) (strictly greater
    than the last one).
 2. Land it: commit on a branch, open a pull request and merge it. Direct
    pushes to branches are disabled for contributors; repository admins keep
@@ -96,7 +96,7 @@ example if Actions is unavailable; the rules are the same.
 
 ## The pin, without an automatic watchdog
 
-The VS Code pin (`upstream/stable.json`) is moved by hand (the steps are in
+The VS Code pin (`host/upstream/stable.json`) is moved by hand (the steps are in
 [Building PiCode](Building-PiCode)); the watchdog workflow that used to open the pin PR
 is gone with the retired build machinery.
 

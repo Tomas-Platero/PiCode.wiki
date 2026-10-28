@@ -1,20 +1,22 @@
 # CI and Releases
 
-## Current state: two workflows (owner decision, 2026-09-28)
+## The two workflows
 
-The workflows were removed on 2026-09-27 (they consumed minutes and money); on
-2026-09-28 the owner asked for build and release on GitHub again, and fast. That earlier
-decision is **reverted and dated here**.
+- `.github/workflows/ci.yml` — **CI**: on every push to `master`, `beta`,
+  `experimental` and `feat/**`, and on every pull request (ignoring `.md`,
+  `updates/` and `wiki/`), it compiles, runs the connector tests and uploads the
+  packed editor as an artifact. Consecutive pushes to a branch cancel the
+  previous run.
+- `.github/workflows/release.yml` — **Release**: triggered by a `v*` tag or by
+  hand. It builds the portable zip and the installer, creates the GitHub
+  release with their SHA-256, makes the small update package
+  ([Updates and Hotfixes](Updates-and-Hotfixes)), generates the update feed,
+  lands it on the channel branch, verifies it live and deletes the previous
+  release of the same channel.
 
-There are two workflows:
-
-- `.github/workflows/ci.yml` — **CI**: on every push to `master`/`feat/**` and on every
-  PR (ignoring `.md` and `updates/`), it compiles, runs the connector tests and uploads
-  the packed editor as an artifact. `cancel-in-progress` per branch: consecutive pushes
-  do not pile up runs.
-- `.github/workflows/release.yml` — **Release**: triggered by a `v*` tag or by hand
-  (`workflow_dispatch`). It builds, creates the GitHub release with the zip and its
-  SHA-256, generates the update feed, lands it on `master`, and verifies the feed live.
+Every release page carries the channel description, a summary of what changed
+grouped by type (new, fixes, performance, editor, security…) and the generated
+changelog.
 
 ## Why it is fast
 
@@ -40,6 +42,8 @@ guide; the workflow carries them inside so they cannot be executed wrong:
 2. The new version must be **strictly greater** than the last published release
    (numeric comparison per segment).
 3. The feed's commit is read from the **built** `product.json`, not from HEAD.
+   A release is only published when its version is strictly newer than the
+   channel's previous one, read from the feed in the tree.
 4. The feed is generated with the feed generator `--target archive --platform win32
    --arch x64` and `--installed <previous version>`; **`--force` is never passed** — if
    the generator refuses, the release stops.
@@ -53,7 +57,11 @@ guide; the workflow carries them inside so they cannot be executed wrong:
    the repository is public.
 
 The zip is made with 7-Zip, excluding `data/` (the portable profile is not product).
-The zip is also uploaded as a run artifact for debugging without downloading the release.
+It is also uploaded as a run artifact for debugging without downloading the release.
+
+**One release per channel.** After publishing the new release, the pipeline
+deletes the previous release of the same channel, with its tag — always *after*
+publishing, so a failed run never leaves a channel without a release.
 
 ## How a release is published
 
@@ -75,14 +83,10 @@ example if Actions is unavailable; the rules are the same.
 ## Known build traps (still current)
 
 - **Runner/machine RAM**: packing asks for more than 6 GB of heap. On an 8 GB machine,
-  `NODE_OPTIONS="--max-old-space-size=5632"`; on 16 GB, `12288` is plenty. Ubuntu 24.04
-  also ships `systemd-oomd`, which kills the whole cgroup under memory pressure without
-  printing "Killed" — stop it before building (`sudo systemctl stop systemd-oomd`).
+  `NODE_OPTIONS="--max-old-space-size=5632"`; on 16 GB, `12288` is plenty.
 - **GitHub asset downloads** during the build (`js-debug` etc.): anonymous requests run
   out (403 rate limit); with `GITHUB_TOKEN` in the environment, `fetch.ts` authenticates
   itself.
-- **Debian renames the arch**: `.deb` files are generated under `amd64`, not `x64`;
-  `.rpm` files under `x86_64`.
 - **Installers in sequence**: the `prepare` and `build` of each format are two
   invocations — in parallel, `build` runs before `prepare` created the directory
   (`spawn /bin/sh ENOENT`).

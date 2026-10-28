@@ -47,18 +47,17 @@ PiCode's job was to *teach* that catalog inside editor surfaces:
 - The chat's model selector really drives the running Pi (`set_model` hot),
   and the thinking-level picker offers only what the current model supports.
 
-**Known gap:** Pi's own models are not yet surfaced in the *editor's* core
-model window (the connector work in progress), which is why `@pi` can still
-answer "Language model unavailable" in a fresh core build. Tracked in
-[Roadmap and Known State](Roadmap-and-Known-State).
+Pi's models appear in the editor's own model picker, and the chat's model
+selector drives the running Pi. If the list is empty, no provider is connected
+yet: see [Troubleshooting](Troubleshooting).
 
 ## What Pi brings that PiCode does not touch
 
 Skills (`SKILL.md` files), subagents (`.md` in `agents/`), prompt templates
 (`prompts/*.md`, filename becomes `/command`), and packages
 (`pi install npm:…` / `git:…`, declaring `extensions`/`skills`/`prompts`/
-`themes` in `package.json`). Pi itself ships **no MCP support** — which is why
-the editor's MCP servers are bridged in, next.
+`themes` in `package.json`). Its external tools — MCP servers — are managed in one screen of the editor,
+bridged in next.
 
 ## MCP, bridged with the editor's permissions
 
@@ -70,9 +69,12 @@ second MCP UI** — one datum, once.
 
 ## Sessions and history
 
-Pi stores sessions as files in its profile (`sessions/`). The chat can list,
-resume and fork them; the recovery of that surface into the core chat is part
-of the open migration.
+Every chat is its own Pi conversation. Pi writes each one as a transcript file
+in PiCode's profile (`sessions/`), and that is the single list in the Sessions
+panel: search it, reopen a conversation and it continues in place. Open chats
+can see each other, and the agent can search and read your earlier
+conversations, including the ones from before you last closed PiCode. Tasks
+shows the agent's background work and its subagents.
 
 ---
 Next: [Gentle AI and ODD](Gentle-AI-and-ODD)

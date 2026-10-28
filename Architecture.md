@@ -85,11 +85,11 @@ Two properties of the layer shape everything above it:
 The first agent surface was a standalone extension (`extensions/picode-pi-chat`); it was
 retired on 2026-09-27 and its replacement is **the native chat modified in the core**
 (`src/vs/workbench/contrib/chat/**` carries the PiCode changes: the model selector, the
-removal of the Copilot paywall, sessions). The editor's multi-agent host (`src/vs/platform/agentHost/`) exists in the tree, but PiCode's own bridge to it (`node/pi/`) is prepared and not wired yet (see `HARNESS.md`, Part 1 §5). Meanwhile
+removal of the Copilot paywall, sessions). The editor's multi-agent host (`src/vs/platform/agentHost/`) exists in the tree, but PiCode's own bridge to it (`node/pi/`) is prepared and not wired yet (see `HARNESS.md`). Meanwhile
 `extensions/picode` — the connector, compiled by phase 2 — contributes the
-providers and models surface.
+providers, models, MCP, memory and sessions surfaces.
 
-**Who runs the chat (ADR-020).** The chat's agent is **pi**, in process: `agent.ts` registers
+**Who runs the chat.** The chat's agent is **pi**, in process: `agent.ts` registers
 the `@pi` chat participant, which owns the model, the agent profile and the tools, and streams
 the answer into the panel. Conversations are pi's own transcripts (ADR-030): the files pi writes under the profile's
 `sessions/` folder are the panel's one list, and opening one continues it in place. There is no
@@ -143,7 +143,8 @@ root, so the compiled editor and the released one cannot disagree.
 no settings of their own. The profile is portable and disposable. The updater reads the
 static feed produced by `build/release.mjs update-feed` (layout in `updates/README.md`) from the
 build's own channel branch, sealed into `product.json` by `build/build.sh`; each channel reads
-only its own feed (ADR-015).
+only its own feed (ADR-015). Small updates travel as signed delta packages
+(ADR-034, [Updates and Hotfixes](Updates-and-Hotfixes)).
 
 ## 🧪 Testing
 

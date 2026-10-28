@@ -13,9 +13,9 @@ Go to [Releases][releases] and take the file for your platform:
 | `SHA256SUMS.txt` | checksums of everything above |
 
 **Verify the checksum before the first run.** Windows binaries are
-unsigned today, so SmartScreen warns once (*More info → Run anyway*).
-That is expected, not tampering — see
-[CI and Releases](CI-and-Releases).
+not code-signed yet, so SmartScreen warns once (*More info → Run anyway*).
+That is expected, not tampering. Signing is being set up through the
+SignPath Foundation; the policy is in the repository README.
 
 ### Portable mode
 
@@ -35,13 +35,15 @@ Three channels share the same code, each on its own branch:
 
 | Channel | Branch | Version looks like | For |
 | --- | --- | --- | --- |
-| **Stable** | `master` | `0.3.1` | everyday use |
-| **Beta** | `beta` | `0.3.1-beta` | early access |
-| **Experimental** | `experimental` | `0.3.1-experimental` | freshest work |
+| **Stable** | `master` | `0.5.2` | everyday use |
+| **Beta** | `beta` | `0.5.2-beta` | early access |
+| **Experimental** | `experimental` | `0.5.2-experimental` | freshest work |
 
-Each channel publishes its own update feed and the editor offers the
-update when one appears. Switching channel means installing that
-channel's release; the editor follows the feed of the build you run.
+Each channel installs beside the others, with its own profile, and has
+its own update feed: the editor offers the update when one appears (see
+[Updates and Hotfixes](Updates-and-Hotfixes)). Switching channel means
+installing that channel's release; the editor follows the feed of the
+build you run.
 
 ## To work on it: clone and build
 
@@ -64,9 +66,9 @@ that have burned the project before.
 
 | Symptom | Meaning |
 | --- | --- |
-| SmartScreen warning | the binary is unsigned; verify the checksum, run anyway |
-| No update check ever happens | by design — the in-product updater is off so a build cannot be silently replaced |
-| `Language model unavailable` | no provider connected yet — connect one in setup or in [Pi Inside](Pi-Inside) |
+| SmartScreen warning | the binary is not signed yet; verify the checksum, run anyway |
+| No update is offered | see [Updates and Hotfixes](Updates-and-Hotfixes) |
+| The model list is empty | no provider connected yet — connect one in setup or in [Pi Inside](Pi-Inside) |
 | A theme cannot install | it exists only on the Microsoft Marketplace; PiCode installs from Open VSX |
 
 More in [Troubleshooting](Troubleshooting).

@@ -1,8 +1,9 @@
 # Cloud Sync
 
 **PiCode Cloud keeps your editor settings and your Pi profile in step across
-machines.** It is the paid half of the plan; the program itself stays free and
-complete without it. Everything below is what the code actually does.
+machines.** It is the paid half of the plan (**Pro**); the program itself stays
+free and complete without it. The free account links your editor but stores
+nothing. Everything below is what the code actually does.
 
 Sync is **bidirectional and per resource**: the engine pulls what changed on
 another machine, pushes what changed here, and merges when both sides moved.
@@ -23,7 +24,7 @@ another machine, pushes what changed here, and merges when both sides moved.
 | `piProfile` | **Pi's own profile** | `data/pi-agent` |
 
 `piProfile` is the resource that makes PiCode different from plain settings sync:
-it carries the agent harness — `agents/`, `subagents/`, `skills/`, `memory/`,
+it carries the agent harness — `agents/`, `subagents/`, `skills/`,
 `chains/`, `gentle-ai/` and `specpi/`, plus `settings.json`, `models.json`,
 `subagents.json`, `trust.json` and `mcp-adapter.json` — as a bundle of files.
 Merging is last-writer-wins per file; a file changed on both sides becomes one
@@ -72,7 +73,7 @@ changes — with a short debounce so a burst of edits becomes one sync.
   client only ever exchanges plaintext; the API encrypts on write and decrypts on
   read. The stored envelope is `picode-enc:v2:…`.
 - **Retention** — the newest **20 revisions** per resource.
-- **Quota** — Free ≈ 1 MB · **Pro ≈ 50 MB**.
+- **Quota** — Free: no storage (cloud sync is Pro) · **Pro ≈ 50 MB**.
 - **Authentication** — Firebase Auth through the *PiCode Account* provider; the
   engine's requests carry the account's bearer token.
 
@@ -89,7 +90,7 @@ Conversation transcripts are **backed up**, not continuously synced, over their
 own resource:
 
 ```
-~/.pi/agent/sessions/<project>/*.jsonl
+<PiCode profile>/sessions/<project>/*.jsonl
         │  each file becomes its own opaque ref on the piSessionsBackup resource
         │  incremental by SHA-1: only files whose hash changed are uploaded
         ▼
@@ -99,6 +100,12 @@ own resource:
 
 It is driven by two commands: **`picode.backupSessions`** and
 **`picode.restoreSessions`** (the latter asks for confirmation before writing back).
+
+## What does not travel
+
+Engram's memory store lives in `~/.engram` on the machine and is shared with
+other agents there, so it is not part of the cloud profile (a known trade-off,
+see [Gentle AI and ODD](Gentle-AI-and-ODD)).
 
 ## The profile is the unit
 

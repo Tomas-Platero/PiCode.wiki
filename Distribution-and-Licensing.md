@@ -1,6 +1,6 @@
 # 📦 PiCode distribution (Windows)
 
-Status: **current**, revised 2026-10-09. This document describes how PiCode is built and
+Status: **current**, revised 2026-10-28. This document describes how PiCode is built and
 distributed **today**: a Windows installer and a portable zip, compiled from PiCode's own
 source tree and offered on three release channels.
 
@@ -41,6 +41,7 @@ TypeScript in the tree, compiled.
 | 3 | Portable profile | `data/{user-data,extensions,tmp}` | `build/stage-distribution.sh` |
 | 4 | Defaults | `build/distribution/settings.json` → `data/user-data/User/settings.json` | `build/stage-distribution.sh`, only when absent |
 | 5 | Agent runtime | pi, pinned in `build/distribution/runtime.json` | `build/pi-runtime.sh` |
+| 6 | Memory | the Engram program, `resources/memory` | `build/stage-distribution.sh` |
 
 Staging is `build/stage-distribution.sh [pack-dir]`, default `./PiCode-Win32-x64`. It is
 idempotent — a second run reports every step as already current. The retired
@@ -124,6 +125,9 @@ channel branch, not the GitHub Releases API. `build/build.sh` seals the channel 
 the document after a release. The layout, the URL template, the two Windows feeds (portable
 zip vs installed setup) and the version-numbering rules live in
 [`updates/README.md`](https://github.com/Tomas-Platero/PiCode/blob/master/updates/README.md); the channel policy is ADR-015.
+
+Besides the full release, a Hotfix or Minor update can ship a small signed package
+for the previous version; see [Updates and Hotfixes](Updates-and-Hotfixes).
 
 `raw.githubusercontent.com` serves the files. The editor does not ask it directly: it asks
 `https://www.getpicode.app/api/feed/<branch>/updates/...`, which adds one to an anonymous counter

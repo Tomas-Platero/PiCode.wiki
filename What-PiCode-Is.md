@@ -9,7 +9,7 @@ it (minus the Microsoft branding and telemetry), and integrates an agent
 ## The one-paragraph version
 
 You download PiCode, open it, and the agentic environment is already
-there: the editor's chat says `@pi`, the model is connected from
+there: the editor's own chat is the agent, the model is connected from
 settings with your subscription or an API key, your skills and memory
 live inside PiCode's own profile, and nothing you do touches a Microsoft
 service. It is portable — the whole state is a `data/` folder beside the
@@ -20,7 +20,7 @@ cloud sync of that folder, never a feature lock.
 
 | | Extension-based setups | PiCode |
 | --- | --- | --- |
-| Agent surface | a webview bolted on | the editor's own Chat, with `@pi` |
+| Agent surface | a webview bolted on | the editor's own Chat |
 | Runtime | whatever is on `PATH` | Pi pinned, updated from inside |
 | Configuration | spread across profiles | one `data/` profile |
 | Copilot | disabled but still shipped | product keys deleted from the build |
@@ -33,10 +33,9 @@ cloud sync of that folder, never a feature lock.
   to remove, and adds the agent layer.
 - **Not a reimplementation of Pi or Gentle AI.** Provider OAuth, the
   model catalog, skills, memory — Pi and Gentle AI already ship them.
-  The work is *showing* them in the editor's own surfaces, and that rule
-  is enforced ([why](Decisions-Log)).
-- **Not a cloud product.** It works fully offline against your own
-  provider keys. Cloud profile sync is a paid service on top; the local
+  The work is *showing* them in the editor's own surfaces ([why](Decisions-Log)).
+- **Not a cloud product.** It needs no account and works against your own
+  provider keys. Cloud profile sync (Pro) is a paid service on top; the local
   product is never trimmed to sell it.
 
 ## A vocabulary you will meet

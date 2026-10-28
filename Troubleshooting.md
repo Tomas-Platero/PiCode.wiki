@@ -11,11 +11,11 @@ usually just a consequence.
 
 ## 🪟 Windows warns on first run
 
-The binaries are unsigned today, so SmartScreen warns once. Verify the
+The binaries are not code-signed yet, so SmartScreen warns once. Verify the
 `SHA256SUMS.txt` that ships with the release, then choose
 *More info → Run anyway*. That is expected, not tampering.
 
-## 😶 I open it and the agent says "Language model unavailable"
+## 😶 The agent has no model to answer with
 
 No provider is connected yet. Run **PiCode: Set up PiCode** (or open
 settings → PiCode → Providers), connect a provider and pick a default
@@ -24,7 +24,7 @@ model. See [Pi Inside](Pi-Inside).
 ## 🔐 A provider sign-in fails
 
 - The OAuth flows belong to Pi, and PiCode shows Pi's own dialogs. If a
-  browser does not come back, retry from **Set up PiCode**.
+  browser does not come back, retry from **PiCode: Set up PiCode**.
 - On Windows, the Anthropic login falls back to a free loopback port
   when its usual port is taken by Hyper-V or WSL. Nothing to configure.
 - A key-based provider: check the key is in PiCode's own profile and not
@@ -46,13 +46,15 @@ the gallery.
 
 ## ⬆️ No update is offered
 
-- Check the update feed of your channel is reachable
-  (`updates/<channel>/win32/x64/user/latest.json` on the channel's
-  branch).
-- A newly published release becomes available to installed editors after
-  a short rollout delay.
-- Updates ship through GitHub Releases; the in-product auto-replace is
-  disabled on purpose.
+- Use **Help → Check for Updates**.
+- A newer release exists only if it was published on **your channel**: a
+  stable editor does not see a beta.
+- After a release, give it a few minutes: the update feed has to be live
+  before editors can see it.
+- If a small update cannot be applied, the editor falls back to the full
+  release by itself; see [Updates and Hotfixes](Updates-and-Hotfixes).
+- If a new version did not start, the previous one comes back on its own,
+  with your profile.
 
 ## 🧱 The build fails
 
@@ -60,8 +62,6 @@ the gallery.
 - **Out of memory while packing** — packing asks for more than 6 GB of
   heap. On an 8 GB machine use
   `NODE_OPTIONS="--max-old-space-size=5632"`.
-- **On Ubuntu 24.04** — `systemd-oomd` can kill the whole build under
-  memory pressure without printing "Killed". Stop it before building.
 - **`node --version` does not match `.nvmrc`** — the build expects the
   pinned Node version.
 - **Run `./build/build.sh -o` first** — it checks the tree in seconds and

@@ -7,13 +7,14 @@ see [Troubleshooting](Troubleshooting).
 
 Yes. The editor is free, open source (MIT) and complete: no feature is
 held back, and it works fully offline with your own provider keys.
-What will be sold is **cloud sync** of your profile — your settings, the
-Pi configuration, skills and memory travelling between machines. See
+The paid part is **cloud sync (Pro)** of your profile — your settings,
+extensions and the Pi configuration travelling between machines. The
+account itself is free. See
 [Cloud Sync](Cloud-Sync).
 
 ## 🔑 Do I need an API key?
 
-Not necessarily. Pi knows how to connect **41 providers**, and **8** of
+Not necessarily. Pi knows how to connect dozens of providers, and **8** of
 them sign in with a subscription you already pay for (ChatGPT, Claude
 Pro/Max, Copilot, Grok, Kimi, Meta, OpenRouter, Radius). The rest are
 key-based, and you can also declare any OpenAI-compatible endpoint with
@@ -33,7 +34,7 @@ your whole setup moves; delete it and you get a clean PiCode.
 
 ## 🖥️ Which systems are supported?
 
-Windows x64 only. Linux, macOS and ARM are not supported.
+Windows x64 only today. Linux, macOS and ARM are not supported.
 
 ## 🧬 Is this VS Code? Can I install Marketplace extensions?
 
@@ -54,16 +55,23 @@ See [Getting PiCode](Getting-PiCode).
 ## 🔄 How do I update PiCode?
 
 The editor checks its channel's update feed and offers the update when
-one appears. Updates arrive only through GitHub Releases — the
-in-product updater that would silently replace the editor is disabled
-by design.
+one appears. Small fixes arrive as a small, verified download; see
+[Updates and Hotfixes](Updates-and-Hotfixes). Nothing is ever replaced
+without you restarting.
+
+## 🧠 Does my agent remember things?
+
+Yes: Engram, built in, keeps what matters between conversations. Its store is
+`~/.engram` on your machine, shared with other agents that use Engram. See
+[Gentle AI and ODD](Gentle-AI-and-ODD).
 
 ## 🕵️ Does PiCode send my code anywhere?
 
 No. PiCode adds no telemetry and no Microsoft service. Your code goes
 only to the model provider you connected, which is the normal behaviour
 of any AI assistant. Credentials stay in PiCode's own profile;
-`auth.json` is never uploaded.
+`auth.json` is never uploaded. The only other traffic is the update check,
+signing in to your PiCode Account, and cloud sync if you have Pro.
 
 ## 🐛 How do I report a bug?
 
@@ -86,8 +94,8 @@ branches are disabled, including for the maintainer. Start with
 ## 🧩 What are pi, Gentle AI and ODD?
 
 - **pi** is the coding agent: the loop, the tools, the providers.
-- **Gentle AI** is the harness above it: memory, skills, subagents and
-  the review discipline.
+- **Gentle AI** is the harness above it: skills, subagents and the review
+  discipline, with **Engram** as its memory.
 - **ODD** (Organic Driven Development) is Gentle AI's default workflow.
 
 See [Pi Inside](Pi-Inside) and

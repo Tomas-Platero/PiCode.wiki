@@ -1,27 +1,44 @@
 # Gentle AI and ODD
 
 Gentle AI is the **Harness**: the layer that organizes how the agent works —
-memory, skills, subagent workflows, review discipline. It is a Pi package,
-never a reimplementation, and PiCode's job is to show it in the editor.
+memory, skills, subagent workflows, review discipline. It is a set of Pi
+packages, never a reimplementation, and PiCode's job is to show it in the
+editor. Made by [Gentleman Programming](https://github.com/Gentleman-Programming).
 
-## What Gentle AI actually is
+## What comes with the editor
 
-Two artifacts share the name, and the confusion is documented upstream:
+PiCode runs on Gentle AI and Engram out of the box — nothing to install:
 
-- **`gentle-ai`** — the Go CLI that installs everything (its binary is bundled
-  inside the npm package, so **no Go toolchain is needed by the user**).
-- **`gentle-pi`** — the Pi package Pi actually loads (13 skills, 23 subagents,
-  4 chains, prompts, themes, orchestrator instructions injected at runtime,
-  native review tooling).
+- **`gentle-pi`** (pinned, 4.4.0) — the Pi package that brings the method, the
+  specialised subagents, the skills and the review tools. PiCode leaves out its
+  own terminal extras (banner, sounds, shell, statistics): the editor is the
+  surface.
+- **`gentle-engram`** (pinned) and the **Engram** program — the memory your
+  agent keeps between conversations. Typing `engram` in the integrated terminal
+  works.
+- **`pi-intercom`** (pinned) — open chats and subagents can message each other.
 
-Memory comes as a companion package, **`gentle-engram`** (the Engram project):
-persistent observations across sessions (`mem_*` tools). PiCode treats it as
-one more Pi package.
+Pins mean a fresh install runs exactly the versions PiCode was verified with;
+a pinned package never shows an update of its own, it moves with PiCode.
+Telemetry is switched off, and the packages keep their data in PiCode's
+profile, never in a Pi that happens to be on your machine.
 
-Requirements Gentle AI assumes: Node ≥ 24, its own config directories, and a
-profile it can find. Its config respects `PI_CODING_AGENT_DIR` — which is
-precisely the mechanism PiCode uses to keep the internal Pi's profile inside
-`data/`.
+## Memory (Engram)
+
+- The store lives in `~/.engram`, **on your machine and shared with any other
+  agent that uses Engram**. If one already exists it is reused as it is; if not,
+  it is created. PiCode never moves, migrates or overwrites it.
+- Because it belongs to the machine, **it does not travel with your cloud
+  profile**.
+- If an Engram is already serving, PiCode attaches to it instead of starting a
+  second one. The Engram that PiCode started is shut down when the last PiCode
+  window closes; one that was already running is never touched.
+- The editor shows what Engram's own terminal view shows — projects, memories,
+  search, detail, conflicts and a health check — on the surfaces the editor
+  already has, with no panel of its own.
+
+Gentle's agents choose their models from the editor: `/gentle:models`, or the
+status view.
 
 ## ODD — the default workflow
 
@@ -53,10 +70,9 @@ with observed checks and the defects found by independent review passes.
 - **Agent Customizations**: the core's discovery table was extended with Pi's
   paths, so Gentle AI's subagents appear in the editor because the host
   discovers them on disk — not because a PiCode panel reads them.
-  (Open: skills that live *inside* npm packages are not yet discovered — the
-  table cannot express package paths.)
-- **First-run wizard** offers the Gentle AI switch; installing it is watchable
-  and the chat reloads when it finishes.
+  (Open: skills that live *inside* packages are not discovered yet.)
+- **Tasks** shows what gentle-pi's subagents are doing — running now, and the
+  last ones that finished.
 - **Review discipline**: gentle-pi carries a native review lifecycle (RDD —
   receipt-driven development) whose switch belongs to the user; PiCode exposes
   its state where the rest of the editor reads state, and writes no policy of
@@ -69,6 +85,9 @@ with observed checks and the defects found by independent review passes.
 - No reimplementation of skills loading, subagent definitions, or the
   orchestrator.
 - No second copy of Gentle AI state — one datum, once.
+- One system for subagents and one memory: packages that do the same job
+  (other subagent runners, other memory packages) are left behind on import
+  and switched off in the profile.
 
 ---
 Related: [Pi Inside](Pi-Inside) · [Architecture](Architecture)

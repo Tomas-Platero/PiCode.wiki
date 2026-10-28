@@ -19,11 +19,11 @@ already there: the chat, your providers, your memory and your skills.
 
 ## ⚡ The 30-second version
 
-1. **Download** a release and unzip it (Windows today; Linux alongside).
-2. **Open it.** Setup takes five short steps — sign in, choose the pi,
-   connect a provider, pick packages, choose a theme. Every step can be
-   skipped.
-3. **Type `@pi` in the editor's chat** and ask it to do something.
+1. **Download** a release and unzip it (Windows x64 today).
+2. **Open it.** A setup window comes first: choose your agent, pick a
+   model, choose a theme and a few extras. Every step can be skipped, and
+   `PiCode: Set up PiCode` brings it back later.
+3. **Open the editor's chat** and ask the agent to do something.
 
 Your whole setup lives in a `data/` folder beside the executable. Delete
 that folder and PiCode is clean; copy it and your setup moves with you.
@@ -51,8 +51,8 @@ update feed:
 - 🔌 **Your AI providers.** Connect with an API key or a subscription
   (ChatGPT, Claude, Copilot, Grok, Kimi, Meta, OpenRouter…), or declare
   a compatible endpoint. Pick the model per conversation.
-- 🚀 **First-run setup.** Five short steps from a fresh install to a
-  working agent. Change any of it later.
+- 🚀 **First-run setup.** A window of its own, before the editor: agent,
+  model, theme and extras. Change any of it later.
 - 🎨 **Themes.** A gallery that shows each theme's real colours, read
   from the theme itself: hover to try it on, click to keep it.
 - 🧩 **MCP servers in one place.** Add, edit, switch off or remove the
@@ -61,8 +61,15 @@ update feed:
 - 📊 **A status panel that tells the truth.** Which pi is answering, its
   version, your providers, every MCP server and its state, the model and
   thinking level in use, what the session has cost.
-- 🗂️ **Sessions.** Every conversation is kept per project. Search them,
-  reopen them, read any transcript.
+- 🧠 **Gentle AI and Engram, built in.** The ODD method, specialised
+  subagents and a memory your agent keeps between conversations — nothing to
+  install.
+- 🗂️ **Sessions and Tasks.** Every conversation is kept per project: search
+  it, reopen it, read it. The agent can also search and read your earlier
+  conversations, and Tasks shows what its subagents are doing.
+- 🩹 **Small updates.** Hotfixes and minor updates arrive as a small download
+  that is verified, applied on a copy and rolled back by itself if the new
+  version does not start. See [Updates and Hotfixes](Updates-and-Hotfixes).
 - ☁️ **PiCode Account.** Sign in and your settings, extensions, AI
   configuration and your agent's memory follow you to any machine —
   encrypted in transit and at rest.
@@ -76,6 +83,7 @@ update feed:
 | Reach a working agent | [Set up PiCode](First-Run-and-the-Wizard) |
 | Connect a provider or model | [Pi Inside](Pi-Inside) |
 | Sync across machines | [Cloud Sync](Cloud-Sync) |
+| Understand how updates arrive | [Updates and Hotfixes](Updates-and-Hotfixes) |
 | Fix something | [Troubleshooting](Troubleshooting) |
 | Ask a common question | [FAQ](FAQ) |
 | Build or contribute | [Building PiCode](Building-PiCode) |
@@ -88,17 +96,17 @@ update feed:
   source, rebranded, with Copilot and telemetry taken out.
 - **[Pi][pi]** — the coding agent: its loop, tools, providers, models,
   packages and skills.
-- **[Gentle AI][gentle] + [Engram][engram]** — persistent memory, curated
-  skills and the ODD workflow harness.
+- **[Gentle AI][gentle] + [Engram][engram]** — the ODD workflow, its
+  subagents and review tools, and the persistent memory.
 
 All three are MIT-licensed, and their licence notices ship with the editor.
 PiCode is an independent project, not an official distribution of any of them.
 
 ## 📊 Quick facts
 
-- **Current release:** PiCode `0.3.1`, on three channels.
+- **Current release:** PiCode `0.5.2`, on three channels.
 - **Editor base:** built from the VS Code source. The editor reports
-  `1.142.2` so extensions keep installing; the source descends from
+  `1.142.x` so extensions keep installing; the source descends from
   VS Code `1.135.0`.
 - **Bundled agent:** Pi `1.4.0`, pinned and installed from inside the
   editor.

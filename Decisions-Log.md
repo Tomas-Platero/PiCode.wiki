@@ -20,7 +20,7 @@ is redistributable. Consequence: we inherit VSCodium's release cadence and
 build choices.
 
 ## ADR-003
-**Pi as a child process over `pi --mode rpc`, not the in-process SDK.** An
+**Pi as a child process over `pi --mode rpc`, not the in-process SDK.** *(Superseded by ADR-014.)* An
 extension host it does not control should not share a crash domain with an
 agent that owns cwd, file writes and shell. Gains: process isolation, version
 independence, protocol parity with CLI users. Cost: PiCode owns spawn, framing
@@ -74,8 +74,9 @@ user's escape hatch.
 overlay merge can restate a key but never remove one — so Copilot's fourteen
 endpoints could not be extirpated by the old path. The tree is owned: the
 product is modified by a data delta, the build is compiled from pinned source,
-and `updateUrl` is emptied so an in-product updater can never silently replace
-a patched tree. Two limits made explicit by running the result: a residual
+and the in-product updater was first switched off so it could never silently
+replace a patched tree (it has since been turned back on against PiCode's own
+signed feeds, ADR-015 and ADR-034). Two limits made explicit by running the result: a residual
 Copilot default survives in minified core (the effective switch is
 `chat.disableAIFeatures`), and keys core iterates must be empty arrays, not
 absent.
@@ -87,6 +88,70 @@ to our Spanish prompts and no extension can translate it. The Spanish language
 pack works but paints the whole editor, which is not this product's decision to
 make for its users. The owner's correction of 2026-09-25 is quoted verbatim in
 `AGENTS.md`; the reversal trigger is a world where packs cannot be built.
+
+## ADR-013
+**PiCode owns and compiles its editor source in-repository.** The tree is the
+product; there is nothing to download and nothing to patch.
+
+## ADR-014
+**Pi is integrated through its in-process SDK, not `pi --mode rpc`.** The chat,
+its tools and its events run inside the connector; the CLI covers only package
+management. Supersedes ADR-003, 005 and 006.
+
+## ADR-015
+**Three release channels, one branch each, with the feed beside the channel.** A
+beta can never receive a stable release by mistake.
+
+## ADR-016
+**The declared product version may lead the tree's upstream base.** The editor
+reports `1.142.x` so extensions that require it keep installing, while the
+source descends from VS Code `1.135.0`.
+
+## ADR-017
+**Cloud sync is a Pro feature; the free plan is an account, not storage.**
+
+## ADR-018 – 021
+**Durable as the chat's backend.** Written when the long-running agent was part
+of the product; **superseded by ADR-030**, kept as history. ADR-019 survives:
+the editor's context travels with every chat turn.
+
+## ADR-022
+**Engram is the product's memory.** Its first half (gentle-engram stays out) was
+reversed by ADR-031; the store in `~/.engram` is unchanged.
+
+## ADR-023
+**The setup is a window of its own, before the workbench exists.**
+
+## ADR-024 – 028
+**Look and surfaces:** outline icons in the Activity Bar, a PiCode colour family
+with PiCode Dark as the default, no "trust this publisher?" prompt when
+installing from Open VSX, no Copilot surfaces in the command palette, and the
+agent-host settings findable in Settings.
+
+## ADR-029
+**The profile's copy of Pi's own family is pinned to the runtime, not removed.**
+
+## ADR-030
+**Durable leaves the product.** PiCode is Pi plus Gentle AI; the conversations
+are Pi's own transcripts.
+
+## ADR-031
+**gentle-pi and gentle-engram enter as pinned packages**, without their
+terminal extras and with telemetry off; the models of Gentle's agents are
+chosen from the editor.
+
+## ADR-032
+**The Tasks block draws gentle-pi's subagents** from what gentle-pi already
+publishes.
+
+## ADR-033
+**pi-intercom ships with the editor:** open chats can message each other, and
+each chat is its own Pi conversation.
+
+## ADR-034
+**Small updates: hotfix, minor update and release.** One numbering; a small,
+signed, tested package for the previous version, with automatic rollback. See
+[Updates and Hotfixes](Updates-and-Hotfixes).
 
 ---
 The precedence between papers is documented in

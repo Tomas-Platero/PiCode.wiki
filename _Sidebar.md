@@ -10,6 +10,7 @@
 - [Pi Inside — providers and models](Pi-Inside)
 - [Gentle AI and ODD](Gentle-AI-and-ODD)
 - [Cloud Sync](Cloud-Sync)
+- [Updates and Hotfixes](Updates-and-Hotfixes)
 - [FAQ](FAQ)
 - [Troubleshooting](Troubleshooting)
 

@@ -18,8 +18,9 @@ PiCode runs on Gentle AI and Engram out of the box — nothing to install:
   works.
 - **`pi-intercom`** (pinned) — open chats and subagents can message each other.
 
-Pins mean a fresh install runs exactly the versions PiCode was verified with;
-a pinned package never shows an update of its own, it moves with PiCode.
+Pins mean a fresh install runs exactly the versions PiCode was verified with.
+A pin is a **minimum**, not a ceiling: you can update any of them from the
+app whenever you like (see below).
 Telemetry is switched off, and the packages keep their data in PiCode's
 profile, never in a Pi that happens to be on your machine.
 
@@ -52,8 +53,24 @@ steps:
 
 So the earliest a new Gentle AI release can reach you is about **30 hours**
 after it is published (24 h + 6 h), plus however long until the next PiCode
-release. There is no separate update button for a pinned package: it always
-moves with PiCode.
+release.
+
+### ⚡ Or update it yourself, now
+
+*In the PiCode release after 0.6.0.* You do not have to wait for PiCode:
+**Status → Updates** (and the update notice in the status bar) lists Pi, its
+packages, `gentle-pi`, `gentle-engram`, `pi-intercom` and the memory engine,
+each with its current and its new version, and one **Update** takes them all.
+Each package also has **Update** on its row in the Packages page.
+
+- What you update stays: a later PiCode only ever moves a package **up** to its
+  own minimum, never back down.
+- A new memory engine is checked against its release's checksums and starts the
+  next time you open PiCode. If a later PiCode ships a newer engine than yours,
+  PiCode's is used.
+- This way takes the author's latest release straight away, with no 24-hour
+  wait and no review. It may bring features the editor does not show yet; its
+  fixes reach you all the same.
 
 ## Memory (Engram)
 

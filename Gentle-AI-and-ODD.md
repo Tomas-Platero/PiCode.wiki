@@ -9,7 +9,7 @@ editor. Made by [Gentleman Programming](https://github.com/Gentleman-Programming
 
 PiCode runs on Gentle AI and Engram out of the box — nothing to install:
 
-- **`gentle-pi`** (pinned, 4.4.0) — the Pi package that brings the method, the
+- **`gentle-pi`** (pinned) — the Pi package that brings the method, the
   specialised subagents, the skills and the review tools. PiCode leaves out its
   own terminal extras (banner, sounds, shell, statistics): the editor is the
   surface.
@@ -22,6 +22,38 @@ Pins mean a fresh install runs exactly the versions PiCode was verified with;
 a pinned package never shows an update of its own, it moves with PiCode.
 Telemetry is switched off, and the packages keep their data in PiCode's
 profile, never in a Pi that happens to be on your machine.
+
+## 📌 How Gentle AI stays up to date
+
+Pinned does not mean frozen. When Gentleman Programming publishes a new
+`gentle-pi`, `gentle-engram`, `pi-intercom` or Engram, it reaches you in three
+steps:
+
+1. **🤖 PiCode's bot picks it up.** Once a day it looks for a new stable
+   release that has been out for **at least 24 hours** (a broken release is
+   usually pulled within hours) and that its author has marked as the official
+   one — a `candidate` or `next` build is never taken. It compares the new
+   package with the pinned one:
+   - **✅ Safe** — nothing in it needs a person: the pin moves on its own once
+     PiCode's tests pass.
+   - **🔎 Needs a look** — it waits for review, with the reason written down:
+     a major version jump, a new extension Pi would load (a terminal-only one
+     has to be left out of the editor), changed install scripts, new
+     dependencies, or a Pi version PiCode does not ship. **The Engram program
+     always waits**: its memory store (`~/.engram`) is shared with every other
+     agent on your machine, and a new engine may convert it.
+2. **🚀 It ships in the next PiCode release.** Package updates fit in a small
+   [hotfix](Updates-and-Hotfixes); a new Engram program always comes in a full
+   release.
+3. **⏱️ The editor offers it.** A Hotfix is offered **6 hours** after it is
+   published; a Minor update or a full Release, **5 days** after. When you
+   update PiCode, your profile gets the new exact versions before Pi loads
+   anything.
+
+So the earliest a new Gentle AI release can reach you is about **30 hours**
+after it is published (24 h + 6 h), plus however long until the next PiCode
+release. There is no separate update button for a pinned package: it always
+moves with PiCode.
 
 ## Memory (Engram)
 

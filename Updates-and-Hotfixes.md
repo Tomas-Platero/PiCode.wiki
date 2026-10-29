@@ -38,6 +38,11 @@ window. **Electron, dependencies, pi, Engram and the product identity never
 travel this way** — they always mean a full release. A change that migrates
 your data (chats, settings, memory) never travels in a hotfix either.
 
+New versions of the pinned Gentle AI packages (`gentle-pi`, `gentle-engram`,
+`pi-intercom`) **do** fit in a small zip; a new Engram program does not. How
+those versions are picked up and when they reach you:
+[How Gentle AI stays up to date](Gentle-AI-and-ODD#-how-gentle-ai-stays-up-to-date).
+
 ## What protects you
 
 | What could go wrong | What covers it |

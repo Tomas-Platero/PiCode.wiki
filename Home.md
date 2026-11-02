@@ -20,9 +20,10 @@ already there: the chat, your providers, your memory and your skills.
 ## ⚡ The 30-second version
 
 1. **Download** a release and unzip it (Windows x64 today).
-2. **Open it.** A setup window comes first: choose your agent, pick a
-   model, choose a theme and a few extras. Every step can be skipped, and
-   `PiCode: Set up PiCode` brings it back later.
+2. **Open it.** A setup window comes first, in your computer's language:
+   choose how you work (Agent or Editor), your agent, a model, a theme and a
+   few extras. Every step can be skipped, and `PiCode: Set up PiCode` brings
+   it back later.
 3. **Open the editor's chat** and ask the agent to do something.
 
 Your whole setup lives in a `data/` folder beside the executable. Delete
@@ -51,8 +52,19 @@ update feed:
 - 🔌 **Your AI providers.** Connect with an API key or a subscription
   (ChatGPT, Claude, Copilot, Grok, Kimi, Meta, OpenRouter…), or declare
   a compatible endpoint. Pick the model per conversation.
-- 🚀 **First-run setup.** A window of its own, before the editor: agent,
-  model, theme and extras. Change any of it later.
+- 🤖 **Two ways of working: Agent or Editor.** *Editor* is the VS Code you
+  know. *Agent* moves the same editor around the conversation: your sessions
+  on the left, the chat in the middle and a review bar on the right. Switch any
+  time with the robot button, no restart.
+  See [Two Ways of Working](Layouts-Agent-and-Editor).
+- 🧭 **A status column.** In Agent, next to the chat: where the agent works, your
+  MCP servers, the lines you changed (click it to review every change in one
+  tab), the tasks the chat has out and what your memory holds.
+- 🌍 **13 languages.** The editor, the setup and everything PiCode adds are
+  translated; the setup opens in your computer's language and gets it ready for
+  the editor. See [Languages](Languages).
+- 🚀 **First-run setup.** A window of its own, before the editor: language,
+  layout, agent, model, theme and extras. Change any of it later.
 - 🎨 **Themes.** A gallery that shows each theme's real colours, read
   from the theme itself: hover to try it on, click to keep it.
 - 🧩 **MCP servers in one place.** Add, edit, switch off or remove the
@@ -81,6 +93,8 @@ update feed:
 | See whether it is for you | [What PiCode Is](What-PiCode-Is) |
 | Install or update it | [Getting PiCode](Getting-PiCode) |
 | Reach a working agent | [Set up PiCode](First-Run-and-the-Wizard) |
+| Choose how the editor is laid out | [Two Ways of Working](Layouts-Agent-and-Editor) |
+| Use PiCode in your language | [Languages](Languages) |
 | Connect a provider or model | [Pi Inside](Pi-Inside) |
 | Sync across machines | [Cloud Sync](Cloud-Sync) |
 | Understand how updates arrive | [Updates and Hotfixes](Updates-and-Hotfixes) |

@@ -7,6 +7,8 @@
 
 ## 🧰 Using it
 
+- [Two Ways of Working — Agent and Editor](Layouts-Agent-and-Editor)
+- [Languages](Languages)
 - [Pi Inside — providers and models](Pi-Inside)
 - [Gentle AI and ODD](Gentle-AI-and-ODD)
 - [Cloud Sync](Cloud-Sync)

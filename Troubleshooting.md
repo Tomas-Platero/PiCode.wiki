@@ -77,6 +77,24 @@ Your configuration lives in one folder. Move `data/` aside (do not
 delete it yet) and reopen PiCode — a fresh `data/` is created. Put the
 old folder back to restore your setup.
 
+## 🧩 The layout looks mixed up after switching
+
+Run **PiCode: Reset Layout to Default** from the Command Palette: it puts the
+chat, the terminal and every other view where VS Code has them by default and
+brings back the activity bar and the status bar. Then switch to *Agent* again if
+you want it. See [Two Ways of Working](Layouts-Agent-and-Editor).
+
+## 🌍 The editor did not switch to my language
+
+- **No network during the setup**: the language pack could not be downloaded.
+  Use **Configure Display Language** once you are online.
+- **Your language is not one of the 13**: install Microsoft's language pack for
+  it from the Extensions view.
+- You opened the setup again later: the editor *offers* the switch with VS
+  Code's prompt (*Change Language and Restart*) instead of doing it.
+
+See [Languages](Languages).
+
 ## 🆘 Still stuck?
 
 - **A question**: [open a question][question].

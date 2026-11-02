@@ -25,6 +25,10 @@ upstream, the PiCode sense is the one below.
 | **Legacy panel** | The retired webview surface (`extensions/picode-pi-chat`): removed on 2026-09-27. Its replacement is the **native chat modified in the core** (`src/vs/workbench/contrib/chat/**`). |
 | **Hotfix / Minor update / Release** | The three labels of an update: only fixes · fixes plus something new · too big for a small zip. See [Updates and Hotfixes](Updates-and-Hotfixes). |
 | **Pinned package** | A package PiCode fixes at an exact version (gentle-pi, gentle-engram, pi-intercom). It moves with PiCode and never shows its own update. |
+| **Agent layout** | The way of working that puts the chat in the middle, your sessions in a column on the left and a review bar on the right (activity bar and status bar off). The same editor with its columns moved, not another window. See [Two Ways of Working](Layouts-Agent-and-Editor). |
+| **Editor layout** | The VS Code layout everybody knows, and the program's default. |
+| **Status column** | In the Agent layout, the panel showing where the agent works, its context, MCP servers, changed lines, tasks and memory. A column on a wide right bar, a tab on a narrow one. |
+| **Language pack** | Microsoft's translation of VS Code for one language, from Open VSX. PiCode's own translations are mixed over it. See [Languages](Languages). |
 
 ## Two version numbers, on purpose
 

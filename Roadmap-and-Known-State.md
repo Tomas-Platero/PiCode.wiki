@@ -30,6 +30,12 @@ Honesty first: this page separates **shipped** from **in progress** from
 - **PiCode Account and cloud sync (Pro)**: encrypted, bidirectional, per resource.
 - **Copilot and Microsoft telemetry removed** from the build, not just disabled.
 - **Durable is gone** (ADR-030): PiCode is Pi plus Gentle AI.
+- **Two layouts, Agent and Editor**, switched live; in Agent a **Status column**
+  (environment, MCPs, changed lines with a one-click review of every change,
+  tasks and memory) and a sessions column. See
+  [Two Ways of Working](Layouts-Agent-and-Editor).
+- **13 languages** across the editor, the setup, the connector and the palette,
+  checked in CI, and a setup that prepares your language ([Languages](Languages)).
 
 ## In progress
 
@@ -45,7 +51,13 @@ Honesty first: this page separates **shipped** from **in progress** from
 ## Planned
 
 - **Code signing** for Windows builds, through the SignPath Foundation.
-- **Language packs** for non-English surfaces.
+- **Agent layout parity**: a browser tab in the right bar, accept / discard per
+  file in the review, a *Create PR* button, sessions grouped by project, a top bar
+  with the session's title and a plan tab.
+- **Worth taking by hand from VS Code 1.143 / 1.144**: the multi-file diff
+  editor's file list, diagnostics highlighted up to 5,000 per file instead of 500,
+  and Windows terminal dialogs opening in front of the editor. (The stable
+  extension API did not change between 1.142 and 1.144.)
 - **Memory that travels with the profile** (Engram's store is machine-bound today).
 
 ## Decided against (do not propose)

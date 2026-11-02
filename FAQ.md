@@ -101,6 +101,27 @@ branches are disabled, including for the maintainer. Start with
 See [Pi Inside](Pi-Inside) and
 [Gentle AI and ODD](Gentle-AI-and-ODD).
 
+## 🤖 How do I switch between Agent and Editor?
+
+With the **robot button** at the top right, **Settings → Workbench →
+Appearance**, or **PiCode: Switch Layout (Agent / Editor)** in the Command
+Palette. It changes at once and nothing restarts. *Editor* is the VS Code you
+know; *Agent* puts your sessions on the left, the chat in the middle and a
+review bar on the right. See [Two Ways of Working](Layouts-Agent-and-Editor).
+
+## 🌍 How do I change PiCode's language?
+
+Command Palette → **Configure Display Language**, pick one of the 13 (or
+English) and restart. The first-run setup already does it for your computer's
+language. See [Languages](Languages).
+
+## 🧭 What is the Status column?
+
+In the Agent layout it is the column next to the chat that shows where the
+agent works, how full its context is, your MCP servers, the lines you changed,
+its tasks and what your memory holds. It is a column when the right bar is wide
+and a tab when it is narrow — never both.
+
 ---
 Still stuck? [Troubleshooting](Troubleshooting) ·
 [Open a question][question]

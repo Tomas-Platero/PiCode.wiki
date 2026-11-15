@@ -36,6 +36,24 @@ Honesty first: this page separates **shipped** from **in progress** from
   [Two Ways of Working](Layouts-Agent-and-Editor).
 - **13 languages** across the editor, the setup, the connector and the palette,
   checked in CI, and a setup that prepares your language ([Languages](Languages)).
+- **A PiCode Account window** with Overview, Cloud sync (part by part),
+  Connections and Pro features; Pro can be bought in the app, with a 14-day
+  withdrawal button.
+- **GitHub and Jira issues (Pro)**: a panel per service in Status, a viewer with a
+  real Jira board (drag cards, edit fields) and *Fix with pi*. The tokens live on
+  the server, never in the editor.
+- **An interactive What's New** window, a new *About* window, and an **Import**
+  window for pi and VS Code.
+- **Status your way**: fold or hide its sections, a *Context* section showing
+  where the conversation's room goes, a plan-limits ring beside the chat, and
+  your workspace's projects in the sessions column.
+- **From VS Code 1.145 / 1.146**: the multi-file diff's file list, `!` exceptions
+  in hidden files and search, up to 5,000 problems per file and terminal dialogs
+  in front of the editor.
+- **pi drives the built-in browser** and ships with PiCode's own *web-preview*
+  skill, so it checks its web changes on its own ([Pi Inside](Pi-Inside#the-built-in-browser)).
+- **Safer by default**: a folder's own pi configuration only loads when you trust
+  the folder, sign-ins are bound to each attempt and full updates are signed.
 
 ## In progress
 
@@ -52,12 +70,8 @@ Honesty first: this page separates **shipped** from **in progress** from
 
 - **Code signing** for Windows builds, through the SignPath Foundation.
 - **Agent layout parity**: a browser tab in the right bar, accept / discard per
-  file in the review, a *Create PR* button, sessions grouped by project, a top bar
-  with the session's title and a plan tab.
-- **Worth taking by hand from VS Code 1.143 / 1.144**: the multi-file diff
-  editor's file list, diagnostics highlighted up to 5,000 per file instead of 500,
-  and Windows terminal dialogs opening in front of the editor. (The stable
-  extension API did not change between 1.142 and 1.144.)
+  file in the review, a *Create PR* button, a top bar with the session's title.
+- **The editor's command sandbox for pi's own commands.**
 - **Memory that travels with the profile** (Engram's store is machine-bound today).
 
 ## Decided against (do not propose)

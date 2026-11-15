@@ -48,7 +48,8 @@ update feed:
 
 - 💬 **AI chat, built in.** Streaming answers, tools, reasoning and your
   project's context, right in the editor. It reads your code, edits files
-  and runs commands — and asks before it does.
+  and runs commands on its own; the MCP servers you connect in the editor
+  still ask first.
 - 🔌 **Your AI providers.** Connect with an API key or a subscription
   (ChatGPT, Claude, Copilot, Grok, Kimi, Meta, OpenRouter…), or declare
   a compatible endpoint. Pick the model per conversation.
@@ -70,6 +71,10 @@ update feed:
 - 🧩 **MCP servers in one place.** Add, edit, switch off or remove the
   agent's external tools. pi calls them through the editor, so its
   confirmations and permissions apply.
+- 🌐 **It checks its own web work.** The agent drives the editor's built-in
+  browser: after changing a page it starts the project, opens the page, reads
+  it or takes a screenshot, tries what it changed and fixes what is off before
+  saying it is done. See [Pi Inside](Pi-Inside#the-built-in-browser).
 - 📊 **A status panel that tells the truth.** Which pi is answering, its
   version, your providers, every MCP server and its state, the model and
   thinking level in use, what the session has cost.
@@ -82,9 +87,17 @@ update feed:
 - 🩹 **Small updates.** Hotfixes and minor updates arrive as a small download
   that is verified, applied on a copy and rolled back by itself if the new
   version does not start. See [Updates and Hotfixes](Updates-and-Hotfixes).
-- ☁️ **PiCode Account.** Sign in and your settings, extensions, AI
-  configuration and your agent's memory follow you to any machine —
-  encrypted in transit and at rest.
+- 📈 **Context and plan limits in sight.** Status shows what fills the
+  conversation, part by part, with a one-click *Compact session*; a ring beside
+  the chat fills up as you use your ChatGPT, Claude or NaN plan.
+- 🎁 **What's New you can try.** After an update, a window explains each
+  novelty with a demo you can play with and a button that does it for real.
+- 📥 **Import, one item at a time.** Bring packages, themes, extensions,
+  settings and shortcuts over from another pi or from VS Code.
+- ☁️ **PiCode Account.** A window of its own. Free gives you the account; **Pro**
+  adds cloud sync of your profile (chosen part by part, encrypted) and your
+  GitHub and Jira issues beside your code, ready to hand to the agent with
+  *Fix with pi*. See [Cloud Sync](Cloud-Sync).
 
 ## 🗺️ Where to go
 
@@ -118,15 +131,14 @@ PiCode is an independent project, not an official distribution of any of them.
 
 ## 📊 Quick facts
 
-- **Current release:** PiCode `0.5.2`, on three channels.
+- **Current release:** PiCode `2.2.8`, on three channels.
 - **Editor base:** built from the VS Code source. The editor reports
-  `1.142.x` so extensions keep installing; the source descends from
+  `1.146.x` so extensions keep installing; the source descends from
   VS Code `1.135.0`.
-- **Bundled agent:** Pi `1.4.0`, pinned and installed from inside the
+- **Bundled agent:** Pi `1.5.2`, pinned and installed from inside the
   editor.
 - **Platforms:** Windows x64.
-- **License:** MIT. The product speaks English; other languages arrive
-  later as language packs.
+- **License:** MIT. Available in 13 languages; the code and its default copy are English.
 
 ---
 

@@ -35,12 +35,12 @@ upstream, the PiCode sense is the one below.
 `product.json` carries two, because they do two jobs:
 
 - **`version`** — the **editor's** number. It keeps the VS Code shape
-  so extensions keep installing (today `1.142.x`), and it is what the
+  so extensions keep installing (today `1.146.x`), and it is what the
   updater compares. The source descends from VS Code `1.135.0`; the
   number is bumped so extension engines that ask for `^1.x` are not
   refused.
 - **`picodeVersion`** — **PiCode's** number. It names the release
-  (`0.5.2`), its tag and its download file.
+  (`2.2.8`), its tag and its download file.
 
 What you read in the interface is PiCode's; what the updater compares is
 the editor's. VSCodium and Cursor do the same. The full reasoning is in

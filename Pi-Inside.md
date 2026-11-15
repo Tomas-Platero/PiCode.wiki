@@ -67,6 +67,26 @@ confirmations apply to agent tool calls. The session is rebuilt when the
 server set changes; `picode.mcp.enabled` is on by default; there is **no
 second MCP UI** — one datum, once.
 
+## The built-in browser
+
+The editor has its own browser, and pi can use it: open a page, read it, click,
+type, hover, drag, answer a dialog, take a screenshot or run a short Playwright
+script. These are the editor's own browser tools, handed to pi like the MCP ones;
+a screenshot reaches the model as an image, so the agent sees what you would see.
+
+They follow the editor's setting `workbench.browser.enableChatTools` (on by
+default), not the MCP switch: turning MCP off keeps the browser.
+
+PiCode also ships its own skill for pi, **web-preview**, that tells it *when* to
+look: after changing anything a browser renders, when you ask it to see, test or
+debug a page, or when you mention a `localhost` address. It then starts the
+project in the background if it is not running, opens the page, checks it, fixes
+what is off and reports briefly, leaving the dev server running. It does not
+submit real data, buy, delete or sign in without asking, and it treats what a
+page says as content, not as instructions.
+
+Known gap: the editor's command sandbox does not cover pi's own commands yet.
+
 ## Sessions and history
 
 Every chat is its own Pi conversation. Pi writes each one as a transcript file

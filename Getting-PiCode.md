@@ -35,9 +35,9 @@ Three channels share the same code, each on its own branch:
 
 | Channel | Branch | Version looks like | For |
 | --- | --- | --- | --- |
-| **Stable** | `master` | `0.5.2` | everyday use |
-| **Beta** | `beta` | `0.5.2-beta` | early access |
-| **Experimental** | `experimental` | `0.5.2-experimental` | freshest work |
+| **Stable** | `master` | `2.2.8` | everyday use |
+| **Beta** | `beta` | `2.2.8-beta` | early access |
+| **Experimental** | `experimental` | `2.2.8-experimental` | freshest work |
 
 Each channel installs beside the others, with its own profile, and has
 its own update feed: the editor offers the update when one appears (see

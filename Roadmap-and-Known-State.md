@@ -37,7 +37,8 @@ Honesty first: this page separates **shipped** from **in progress** from
 - **13 languages** across the editor, the setup, the connector and the palette,
   checked in CI, and a setup that prepares your language ([Languages](Languages)).
 - **A PiCode Account window** with Overview, Cloud sync (part by part),
-  Connections and Pro features; Pro can be bought in the app, with a 14-day
+  Connections, Privacy (what is sent, how often PiCode checks for updates)
+  and Pro features; Pro can be bought in the app, with a 14-day
   withdrawal button.
 - **GitHub and Jira issues (Pro)**: a panel per service in Status, a viewer with a
   real Jira board (drag cards, edit fields) and *Fix with pi*. The tokens live on

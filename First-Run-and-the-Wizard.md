@@ -32,8 +32,10 @@ change later.
    more themes install from the editor.
 6. **Extras.** A few optional switches, how much of your project travels with
    each message, and Gentle AI's tone and permissions.
-7. **Ready.** A summary, and where to start: a folder, a clone, or a blank
-   window.
+7. **Ready.** A summary, where to start (a folder, a clone, or a blank
+   window) and the **Privacy** card: the *Help improve PiCode* switch, on by
+   default, saved when you finish. Someone who updates without seeing the
+   setup is asked once in the editor.
 
 The page keeps its place when you choose something, so choosing never throws
 you back to the top of a step.

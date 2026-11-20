@@ -131,7 +131,7 @@ for the previous version; see [Updates and Hotfixes](Updates-and-Hotfixes).
 
 `raw.githubusercontent.com` serves the files. The editor does not ask it directly: it asks
 `https://www.getpicode.app/api/feed/<branch>/updates/...`, which adds one to an anonymous counter
-and redirects to the same document on GitHub (see *Anonymous usage* in
+(unless *Help improve PiCode* is off) and redirects to the same document on GitHub (see *Anonymous usage* in
 [`cloud/sync-api/README.md`](https://github.com/Tomas-Platero/PiCode/blob/master/host/cloud/sync-api/README.md)).
 
 ## ✅ 8. Verification

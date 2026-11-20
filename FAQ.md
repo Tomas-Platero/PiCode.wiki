@@ -73,6 +73,12 @@ of any AI assistant. Credentials stay in PiCode's own profile;
 `auth.json` is never uploaded. The only other traffic is the update check,
 signing in to your PiCode Account, and cloud sync if you have Pro.
 
+The update check carries anonymous counts (PiCode version, system, and whether
+it was used today, this week or this month), and pi can send an anonymous
+notice when it is installed or updated. Both follow one switch, **Help improve
+PiCode**: in the setup's last step, in Settings and in **Account › Privacy**.
+Turn it off and nothing countable is sent.
+
 ## 🐛 How do I report a bug?
 
 Open an issue from the repository's **Issues** tab and pick the right

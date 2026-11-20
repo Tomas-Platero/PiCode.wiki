@@ -40,7 +40,7 @@ upstream, the PiCode sense is the one below.
   number is bumped so extension engines that ask for `^1.x` are not
   refused.
 - **`picodeVersion`** — **PiCode's** number. It names the release
-  (`2.2.8`), its tag and its download file.
+  (`2.4.0`), its tag and its download file.
 
 What you read in the interface is PiCode's; what the updater compares is
 the editor's. VSCodium and Cursor do the same. The full reasoning is in

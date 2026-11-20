@@ -21,14 +21,53 @@ another machine, pushes what changed here, and merges when both sides moved.
 | `extensions` | installed extensions | the editor's extension inventory |
 | `globalState` | UI state (theme, last-used model…) | `data/user-data/User/globalStorage` |
 | `profiles` | editor profiles | `data/user-data/User/profiles/` |
-| `piProfile` | **Pi's own profile** | `data/pi-agent` |
+| `piProfile` | **your agents** (shown as *Agents* on screen) | `data/pi-agent` |
 
 `piProfile` is the resource that makes PiCode different from plain settings sync:
 it carries the agent harness — `agents/`, `subagents/`, `skills/`,
-`chains/`, `gentle-ai/` and `specpi/`, plus `settings.json`, `models.json`,
-`subagents.json`, `trust.json` and `mcp-adapter.json` — as a bundle of files.
-Merging is last-writer-wins per file; a file changed on both sides becomes one
-whole-file conflict.
+`chains/`, `memory/`, `specpi/` and Gentle AI's choices in `gentle-ai/`, plus
+`settings.json`, `models.json`, `mcp.json`, `subagents.json`, `trust.json` and
+`mcp-adapter.json` — as a bundle of files. Merging is last-writer-wins per file;
+a file changed on both sides becomes one whole-file conflict.
+
+## Where you manage it
+
+Everything is on one page: **Account › Cloud sync**. The settings menu (gear),
+the Command Palette and VS Code's own sync notices all open it instead of
+VS Code's sync list. It shows where your setup goes (this computer, the cloud,
+your other computers), the state with its actions, and one switch per part.
+
+## Your agents, part by part (since 2.4.0)
+
+The agents' bundle is split into parts, each with its own switch:
+
+| Part | Files |
+| --- | --- |
+| Agents | `agents/`, `chains/`, `specpi/` |
+| Subagents | `subagents/`, `subagents.json` |
+| Skills | `skills/` |
+| Agent profiles | `gentle-ai/profiles.json`, `profile-fallbacks.json`, `models.json` |
+| MCP servers | `mcp.json`, `mcp-adapter.json` |
+| Models and providers | `models.json` |
+| Agent settings | `settings.json`, `trust.json`, `gentle-ai/persona.json`, `permission-mode.json` |
+| Memory notes | `memory/` |
+
+A part switched off is left out of the merge on both sides: this computer
+neither sends nor takes it, and the cloud copy stays for your other computers.
+The choice lives in the `picode.sync.agentsSkip` setting.
+
+## Keys stay on each computer (since 2.4.0)
+
+`models.json` (providers) and `mcp.json` (MCP servers) can hold keys written in
+full. Those never leave the computer: they are taken out before the file is
+compared or sent, and a file that comes down gets back the keys this computer
+already had. A value that only points at a key — an environment variable,
+`${VAR}`, `!command`, `Bearer ${TOKEN}` — still travels. A file that cannot be
+read as JSON sits the round out instead of reading as deleted.
+
+The engine's version for this resource went from 1 to 2: a computer on an older
+PiCode stops its sync and asks to update, instead of writing those files
+without its keys.
 
 ## The journey
 
@@ -80,7 +119,8 @@ changes — with a short debounce so a burst of edits becomes one sync.
 ## What never leaves the machine
 
 - 🔒 `auth.json` and its backups — credentials are machine-bound and are not part
-  of the Pi profile bundle.
+  of the agents' bundle.
+- 🔑 Keys written in full inside `models.json` and `mcp.json` (see above).
 - 🚫 `sessions/`, `npm/`, `node_modules/`, `bin/`, `extensions/`, `tmp/`, `git/`
   and caches inside the profile.
 

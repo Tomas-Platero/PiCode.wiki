@@ -19,7 +19,8 @@ Any of these, any time:
 
 - **The first-run setup**, step *Layout* ("How you work"): each layout is drawn
   with its zones named.
-- **The robot button** at the top right of the window.
+- **The Agent / Editor switch** at the top right of the window: the robot for
+  Agent and `</>` for Editor, with the layout in use lit up (since 2.4.0).
 - **Settings → Workbench → Appearance**, the `picode.appearance.layout`
   setting (`agent` or `editor`).
 - **Command Palette** → *PiCode: Switch Layout (Agent / Editor)*.

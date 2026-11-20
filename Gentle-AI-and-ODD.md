@@ -114,6 +114,25 @@ The project's own record shows the loop: the reasons behind every non-trivial ch
 live in the [decision records](https://github.com/Tomas-Platero/PiCode/blob/master/docs/DECISIONS.md),
 with observed checks and the defects found by independent review passes.
 
+## Agent profiles (since 2.4.0)
+
+gentle-pi keeps **agent profiles**: which model each agent uses, with backup
+models for when one fails. PiCode shows and edits them in the editor, through
+gentle-pi itself (the same files, `gentle-ai/profiles.json` and
+`profile-fallbacks.json`):
+
+- **Customization › Gentle AI**: create, rename, edit and make a profile the
+  default; edit each agent's backup models.
+- **The chat** shows the profile in use when there is more than one; click it
+  to switch, for every new chat or **only for this chat**.
+- **A project** can pin a profile (on this computer only, or in the repository
+  for everyone): its new chats start with it, main agent included.
+- **Each editor profile** can name its agent profile (`picode.agents.profile`),
+  applied when you switch to that editor profile.
+
+Order of precedence: this chat → the project → the editor profile → the
+default. Profiles travel with [Cloud Sync](Cloud-Sync).
+
 ## How the editor shows it
 
 - **Agent Customizations**: the core's discovery table was extended with Pi's

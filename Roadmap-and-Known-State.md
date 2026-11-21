@@ -44,6 +44,10 @@ Honesty first: this page separates **shipped** from **in progress** from
   button in the editor opens its own page, and VS Code's full list is still
   under *All settings*. Pro can be bought in the app, with a 14-day
   withdrawal button.
+- **A theme gallery** (2.4.3) in *Settings › Themes*: installed and Open VSX
+  themes as small windows in their own colours, previewed on hover and
+  installed in one click. Settings labels now read like other editors', and
+  the Editor layout's PiCode panel is the same Status as the Agent layout.
 - **pi 1.6** (2.4.2): what pi finds wrong while preparing a chat shows in the
   chat, the thinking picker greys out levels the model refuses, and pi's
   package installs never wait on a password prompt.

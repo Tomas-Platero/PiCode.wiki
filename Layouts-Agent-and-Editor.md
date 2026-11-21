@@ -21,13 +21,20 @@ Any of these, any time:
   with its zones named.
 - **The Agent / Editor switch** at the top right of the window: the robot for
   Agent and `</>` for Editor, with the layout in use lit up (since 2.4.0).
-- **Settings → Workbench → Appearance**, the `picode.appearance.layout`
+- **Settings → General → Layout** (Ctrl+,), or the `picode.appearance.layout`
   setting (`agent` or `editor`).
 - **Command Palette** → *PiCode: Switch Layout (Agent / Editor)*.
 
 If something is left out of place after switching,
 **PiCode: Reset Layout to Default** puts every part where VS Code has it by
 default.
+
+## 🧭 Status in both layouts
+
+The Agent layout shows **Status** as a column beside the review bar. Since 2.4.3
+the Editor layout shows the same Status as PiCode's panel in the activity bar:
+environment, MCP servers, changes, tasks, GitHub and Jira issues and memory,
+with the same *Show or Hide Status Sections* picker.
 
 ## 🤖 The Agent layout
 

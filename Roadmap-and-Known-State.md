@@ -36,10 +36,17 @@ Honesty first: this page separates **shipped** from **in progress** from
   [Two Ways of Working](Layouts-Agent-and-Editor).
 - **13 languages** across the editor, the setup, the connector and the palette,
   checked in CI, and a setup that prepares your language ([Languages](Languages)).
-- **A PiCode Account window** with Overview, Cloud sync (part by part),
-  Connections, Privacy (what is sent, how often PiCode checks for updates)
-  and Pro features; Pro can be bought in the app, with a 14-day
+- **One Settings window** (2.4.2), like a modern app: *Preferences* (General,
+  Editor, Chat and agent, Terminal, Memory, Updates, Accessibility, Keyboard),
+  *Account* (Overview with what Pro brings, Cloud sync part by part,
+  Connections, Privacy) and *Agent* (Status, Providers and models, Agents,
+  Skills, MCP servers, Packages, Tools, Usage limits), with a search box. Every
+  button in the editor opens its own page, and VS Code's full list is still
+  under *All settings*. Pro can be bought in the app, with a 14-day
   withdrawal button.
+- **pi 1.6** (2.4.2): what pi finds wrong while preparing a chat shows in the
+  chat, the thinking picker greys out levels the model refuses, and pi's
+  package installs never wait on a password prompt.
 - **GitHub and Jira issues (Pro)**: a panel per service in Status, a viewer with a
   real Jira board (drag cards, edit fields) and *Fix with pi*. The tokens live on
   the server, never in the editor.

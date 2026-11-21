@@ -121,7 +121,7 @@ models for when one fails. PiCode shows and edits them in the editor, through
 gentle-pi itself (the same files, `gentle-ai/profiles.json` and
 `profile-fallbacks.json`):
 
-- **Customization › Gentle AI**: create, rename, edit and make a profile the
+- **Settings › Providers and models › Gentle AI**: create, rename, edit and make a profile the
   default; edit each agent's backup models.
 - **The chat** shows the profile in use when there is more than one; click it
   to switch, for every new chat or **only for this chat**.

@@ -36,7 +36,8 @@ default.
 - **New session**, **Search** and **Customization** as plain text rows.
   *Search* opens a window in the centre with the sessions that need your
   attention, the recent ones and a few actions; *Customization* opens the
-  chat's customization page (agents, skills, MCP servers, plugins).
+  Settings window on the agent's own pages (agents, skills, MCP servers,
+  packages, tools).
 - The open project's name, with refresh and filter, and your sessions
   grouped by date.
 - At the bottom: your account (avatar, name and plan) and the gear.

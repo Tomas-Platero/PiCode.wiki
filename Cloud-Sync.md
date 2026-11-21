@@ -32,7 +32,7 @@ a file changed on both sides becomes one whole-file conflict.
 
 ## Where you manage it
 
-Everything is on one page: **Account › Cloud sync**. The settings menu (gear),
+Everything is on one page: **Settings › Account › Cloud sync**. The settings menu (gear),
 the Command Palette and VS Code's own sync notices all open it instead of
 VS Code's sync list. It shows where your setup goes (this computer, the cloud,
 your other computers), the state with its actions, and one switch per part.

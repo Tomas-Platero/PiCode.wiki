@@ -76,7 +76,7 @@ signing in to your PiCode Account, and cloud sync if you have Pro.
 The update check carries anonymous counts (PiCode version, system, and whether
 it was used today, this week or this month), and pi can send an anonymous
 notice when it is installed or updated. Both follow one switch, **Help improve
-PiCode**: in the setup's last step, in Settings and in **Account › Privacy**.
+PiCode**: in the setup's last step and in **Settings › Account › Privacy**.
 Turn it off and nothing countable is sent.
 
 ## 🐛 How do I report a bug?

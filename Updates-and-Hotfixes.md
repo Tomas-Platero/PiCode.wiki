@@ -43,6 +43,15 @@ New versions of the pinned Gentle AI packages (`gentle-pi`, `gentle-engram`,
 those versions are picked up and when they reach you:
 [How Gentle AI stays up to date](Gentle-AI-and-ODD#-how-gentle-ai-stays-up-to-date).
 
+## Automatic updates (since 2.4.4)
+
+With *Settings › Updates › Update mode* on **Automatic**, everything keeps itself
+current: PiCode, pi, its packages, the memory engine and your extensions. The
+background check installs what it finds as soon as no chat is answering, with
+no console windows, and says once that the next chat already uses the new
+version. Choosing Automatic also turns on extension updates; the other modes
+leave them as a separate switch.
+
 ## What protects you
 
 | What could go wrong | What covers it |

@@ -1,6 +1,6 @@
 # Starting Chats From Other Apps
 
-> Arrives with the next release, on the experimental channel first. Windows only for now.
+> Available since PiCode 2.4.14, on every channel. Windows only for now.
 
 Another app on your computer — a task board, a script, your own tool — can ask PiCode to
 **open a project, start a pi chat with an assignment, and hand back the session id**, so the app

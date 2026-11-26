@@ -153,6 +153,11 @@ each chat is its own Pi conversation.
 signed, tested package for the previous version, with automatic rollback. See
 [Updates and Hotfixes](Updates-and-Hotfixes).
 
+## ADR-047
+**Other apps on this computer can start pi chats** through a local connection that only your
+Windows account on this computer can open, and each task reaches pi once. See
+[Starting Chats From Other Apps](Starting-Chats-From-Other-Apps).
+
 ---
 The precedence between papers is documented in
 [`docs/README.md`](https://github.com/Tomas-Platero/PiCode/blob/master/docs/README.md):

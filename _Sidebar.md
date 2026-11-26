@@ -11,6 +11,7 @@
 - [Languages](Languages)
 - [Pi Inside — providers and models](Pi-Inside)
 - [Gentle AI and ODD](Gentle-AI-and-ODD)
+- [Starting Chats From Other Apps](Starting-Chats-From-Other-Apps)
 - [Cloud Sync](Cloud-Sync)
 - [Updates and Hotfixes](Updates-and-Hotfixes)
 - [FAQ](FAQ)

@@ -8,7 +8,7 @@ upstream, the PiCode sense is the one below.
 | **Host** | The agent that executes: **Pi**. PiCode ships an internal one; connecting to an external one is optional. Vocabulary fixed by the owner. |
 | **Harness** | The layer organizing work above the host: **Gentle AI** (the pinned `gentle-pi` package). Internal by default. |
 | **Pin** | The exact upstream version the tree is verified against: `host/upstream/stable.json` records the VS Code commit the tree descends from. It moves by hand, via a merge — see [Building PiCode](Building-PiCode). |
-| **Product identity** | `product.json` at the repository root — the only source of PiCode's product identity (name, URLs, channel and version). The build seals the release channel into it and puts it back afterwards. |
+| **Product identity** | `product.json` at the repository root — the only source of PiCode's product identity (name, URLs and version). The build seals its identity (PiCode or PiCode Dev) into it and puts it back afterwards. |
 | **Source tree** | The repository itself — PiCode's own source: the VS Code-derived editor with every PiCode change committed as code. Nothing is downloaded and nothing is applied; a newer VS Code arrives as a merge against this tree. |
 | **Portable profile** | The `data/` folder beside the executable: user data, extensions, tmp, and the Pi profile. Disposable; the unit cloud sync (Pro) moves between machines. |
 | **Connector** | The built-in core extension `extensions/picode` (compiled by phase 2 of the build): pi's model provider, the `@pi` participant, MCP tools, profile import, themes. Draws no UI of its own — that is the rule. |

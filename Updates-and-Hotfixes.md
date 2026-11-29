@@ -71,8 +71,8 @@ The proof of start is a *start* check, not a check that every screen works.
 
 - Only the **portable** build receives the small zip; the installed build
   updates with its installer.
-- Only from the **previous version**: each channel keeps a single release (the
-  newest), so someone two versions behind receives the full release.
+- Only from the **previous version**: only the newest release stays
+  published, so someone two versions behind receives the full release.
 - A fix for someone already on the latest version still needs a new version
   number: every hotfix is a version of its own.
 

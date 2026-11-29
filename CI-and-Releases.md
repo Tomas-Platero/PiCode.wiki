@@ -2,8 +2,8 @@
 
 ## The two workflows
 
-- `.github/workflows/ci.yml` — **CI**: on every push to `master`, `beta`,
-  `experimental` and `feat/**`, and on every pull request (ignoring `.md`,
+- `.github/workflows/ci.yml` — **CI**: on every push to `master` and
+  `feat/**`, and on every pull request (ignoring `.md`,
   `updates/` and `wiki/`), it compiles, runs the connector tests and uploads the
   packed editor as an artifact. Consecutive pushes to a branch cancel the
   previous run.
@@ -11,10 +11,9 @@
   hand. It builds the portable zip and the installer, creates the GitHub
   release with their SHA-256, makes the small update package
   ([Updates and Hotfixes](Updates-and-Hotfixes)), generates the update feed,
-  lands it on the channel branch, verifies it live and deletes the previous
-  release of the same channel.
+  lands it on `master`, verifies it live and deletes the previous release.
 
-Every release page carries the channel description, a summary of what changed
+Every release page carries a short description, a summary of what changed
 grouped by type (new, fixes, performance, editor, security…) and the generated
 changelog.
 
@@ -43,13 +42,13 @@ guide; the workflow carries them inside so they cannot be executed wrong:
    (numeric comparison per segment).
 3. The feed's commit is read from the **built** `product.json`, not from HEAD.
    A release is only published when its version is strictly newer than the
-   channel's previous one, read from the feed in the tree.
+   previous one, read from the feed in the tree.
 4. The feed is generated with the feed generator `--target archive --platform win32
    --arch x64` and `--installed <previous version>`; **`--force` is never passed** — if
    the generator refuses, the release stops.
-5. The feed is landed on the channel branch **through a pull request**: the
+5. The feed is landed on `master` **through a pull request**: the
    workflow pushes a throwaway `feed-ship-v<picodeVersion>` branch built from
-   that branch, opens the PR and merges it at once (branch rules require a PR
+   `master`, opens the PR and merges it at once (branch rules require a PR
    on every branch, and the GitHub Actions app cannot be a bypass actor here).
    Then it verifies the feed against `raw.githubusercontent.com` until seen
    live (10 tries of 20 s, with CDN cache busting), and the job summary warns
@@ -59,21 +58,23 @@ guide; the workflow carries them inside so they cannot be executed wrong:
 The zip is made with 7-Zip, excluding `data/` (the portable profile is not product).
 It is also uploaded as a run artifact for debugging without downloading the release.
 
-**One release per channel.** After publishing the new release, the pipeline
-deletes the previous release of the same channel, with its tag — always *after*
-publishing, so a failed run never leaves a channel without a release.
+**Only the newest release stays.** After publishing the new release, the pipeline
+deletes the previous one, with its tag — always *after* publishing, so a failed run
+never leaves PiCode without a release.
 
 ## How a release is published
 
-1. Bump the version in `product.json` (`version` and `picodeVersion`) (strictly greater
+1. Build and try it locally: `npm run build` gives you **PiCode Dev**, beside
+   the installed PiCode and with its own data. Release only when it looks right.
+2. Bump the version in `product.json` (`version` and `picodeVersion`) (strictly greater
    than the last one).
-2. Land it: commit on a branch, open a pull request and merge it. Direct
+3. Land it on `master`: commit on a branch, open a pull request and merge it. Direct
    pushes to branches are disabled for contributors; repository admins keep
    a bypass.
-3. Tag and push the tag: `git tag v<version> && git push origin v<version>`.
+4. Tag `master` and push the tag: `git tag v<version> && git push origin v<version>`.
    Tags are not branches, so the tag goes straight up. The workflow does the
-   rest: release + zip + SHA-256 + feed on the channel branch.
-4. The run summary (Actions → Release → summary) carries the version, the
+   rest: release + zip + SHA-256 + feed on `master`.
+5. The run summary (Actions → Release → summary) carries the version, the
    commit, the SHA-256, the release and feed URLs, and the visibility warning
    if applicable.
 

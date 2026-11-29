@@ -1,6 +1,6 @@
 # Starting Chats From Other Apps
 
-> Available since PiCode 2.4.14, on every channel. Windows only for now.
+> Available since PiCode 2.4.14. Windows only for now.
 
 Another app on your computer — a task board, a script, your own tool — can ask PiCode to
 **open a project, start a pi chat with an assignment, and hand back the session id**, so the app
@@ -55,7 +55,7 @@ An assignment cannot start with `/` or `@`: the chat would read it as a command 
 participant, and it would never reach pi as the assignment.
 
 The full protocol, error codes and design live in
-[`docs/ENTRADA-LOCAL.md`](https://github.com/Tomas-Platero/PiCode/blob/experimental/docs/ENTRADA-LOCAL.md)
+[`docs/ENTRADA-LOCAL.md`](https://github.com/Tomas-Platero/PiCode/blob/master/docs/ENTRADA-LOCAL.md)
 (Spanish) and ADR-047.
 
 ## ⏭️ Not yet

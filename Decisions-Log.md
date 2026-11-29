@@ -100,7 +100,7 @@ management. Supersedes ADR-003, 005 and 006.
 
 ## ADR-015
 **Three release channels, one branch each, with the feed beside the channel.** A
-beta can never receive a stable release by mistake.
+beta can never receive a stable release by mistake. *Superseded by ADR-048.*
 
 ## ADR-016
 **The declared product version may lead the tree's upstream base.** The editor
@@ -157,6 +157,11 @@ signed, tested package for the previous version, with automatic rollback. See
 **Other apps on this computer can start pi chats** through a local connection that only your
 Windows account on this computer can open, and each task reaches pi once. See
 [Starting Chats From Other Apps](Starting-Chats-From-Other-Apps).
+
+## ADR-048
+**PiCode is released from `master`, after trying it in a local build.** `npm run build` makes
+*PiCode Dev*, with its own name, data and install, and it never updates. Earlier beta and
+experimental installs move to PiCode with their data. Supersedes ADR-015.
 
 ---
 The precedence between papers is documented in

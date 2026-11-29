@@ -31,17 +31,11 @@ that folder and PiCode is clean; copy it and your setup moves with you.
 
 ## 📥 Get it
 
-Three channels share the same code, each on its own branch with its own
-update feed:
-
-| Channel | For | Branch | Feed |
-| --- | --- | --- | --- |
-| **Stable** | everyday use, recommended | `master` | `updates/stable` |
-| **Beta** | early access to what is coming | `beta` | `updates/beta` |
-| **Experimental** | the freshest work, may break | `experimental` | `updates/experimental` |
+Download the latest release, unzip it or run the installer, and you are
+ready. PiCode looks for updates by itself and offers them when one appears.
 
 [Download the latest release][releases] ·
-[Choose a channel][download] ·
+[Download page][download] ·
 [Verify your download](Getting-PiCode)
 
 ## 🌟 What you get
@@ -131,11 +125,11 @@ PiCode is an independent project, not an official distribution of any of them.
 
 ## 📊 Quick facts
 
-- **Current release:** PiCode `2.4.0`, on three channels.
+- **Current release:** PiCode `3.0.0`.
 - **Editor base:** built from the VS Code source. The editor reports
-  `1.146.x` so extensions keep installing; the source descends from
+  `1.148.x` so extensions keep installing; the source descends from
   VS Code `1.135.0`.
-- **Bundled agent:** Pi `1.5.2`, pinned and installed from inside the
+- **Bundled agent:** Pi `1.6.1`, pinned and installed from inside the
   editor.
 - **Platforms:** Windows x64.
 - **License:** MIT. Available in 13 languages; the code and its default copy are English.

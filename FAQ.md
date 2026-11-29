@@ -43,19 +43,10 @@ It is built from the VS Code source, rebranded. Extensions install from
 third-party builds to use their gallery. A theme or extension that
 exists only on the Microsoft Marketplace cannot be installed here.
 
-## 🔀 Which channel should I use?
-
-- **Stable** (`master`) — everyday use, recommended.
-- **Beta** (`beta`) — early access to what is coming.
-- **Experimental** (`experimental`) — the freshest work, may break.
-
-All three share the same code; each has its own branch and update feed.
-See [Getting PiCode](Getting-PiCode).
-
 ## 🔄 How do I update PiCode?
 
-The editor checks its channel's update feed and offers the update when
-one appears. Small fixes arrive as a small, verified download; see
+The editor checks for updates by itself and offers one when it
+appears. Small fixes arrive as a small, verified download; see
 [Updates and Hotfixes](Updates-and-Hotfixes). Nothing is ever replaced
 without you restarting.
 

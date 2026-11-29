@@ -14,7 +14,7 @@ upstream merges cheap and the product layers replaceable:
 | `resources/picode/` | Our brand images (the mark, the banner) beside the editor's own `resources/`. |
 | `host/upstream/` | The pin file: the VS Code version the tree descends from. |
 | `docs/` | Internal papers: this document, distribution, CI, decisions, the task board. |
-| `updates/` | The static update feeds, one tree per channel (layout in `updates/README.md`). |
+| `updates/` | The static update feeds (layout in `updates/README.md`). |
 | `host/cloud/` | The PiCode Account and cloud-sync API (ADR-017). |
 | `.github/workflows/` | CI and release pipelines ([`CI.md`](CI-and-Releases)). |
 
@@ -141,9 +141,9 @@ separators (`U+2028`, `U+2029`) are legal inside JSON strings, so Node's `readli
 root, so the compiled editor and the released one cannot disagree.
 `build/distribution/settings.json` are the first-run defaults, copied only when the user has
 no settings of their own. The profile is portable and disposable. The updater reads the
-static feed produced by `build/release.mjs update-feed` (layout in `updates/README.md`) from the
-build's own channel branch, sealed into `product.json` by `build/build.sh`; each channel reads
-only its own feed (ADR-015). Small updates travel as signed delta packages
+static feed produced by `build/release.mjs update-feed` (layout in `updates/README.md`) from
+`master`, sealed into `product.json` by `build/build.sh`; a local build (*PiCode Dev*) carries
+no feed and never updates (ADR-048). Small updates travel as signed delta packages
 (ADR-034, [Updates and Hotfixes](Updates-and-Hotfixes)).
 
 ## 🧪 Testing

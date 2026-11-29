@@ -2,7 +2,7 @@
 
 Status: **current**, revised 2026-10-28. This document describes how PiCode is built and
 distributed **today**: a Windows installer and a portable zip, compiled from PiCode's own
-source tree and offered on three release channels.
+source tree.
 
 It replaces an earlier version that described branding a *separately installed* VSCodium
 through a user-level overlay, and a second one that described an uncompiled tree branded
@@ -58,7 +58,8 @@ when something about the identity changes. It is the single home of the product 
 of **both version numbers** — the declared editor version (`version`, the one extensions
 validate against) and PiCode's own (`picodeVersion`, what the updater shows). See ADR-016 for
 why the declared version may lead the tree's upstream base. The build never rewrites it: it
-seals the channel into a copy for the pack and puts it back.
+seals the build's identity (the released PiCode or *PiCode Dev*) into a copy for the pack
+and puts it back.
 
 **Two findings shaped what it contains, and both came from running the build rather than
 reading the file.** They are the first thing to read before editing it:
@@ -120,11 +121,12 @@ are byte-identical, so an architecture swap does not change `product.json`.
 ## 📡 7. The update feed
 
 The editor's updater reads a **static JSON document** per platform from this repository's
-channel branch, not the GitHub Releases API. `build/build.sh` seals the channel into
-`product.json` (`quality`) and rewrites the `updateUrl` branch; `build/release.mjs update-feed` writes
+`master` branch, not the GitHub Releases API. `build/build.sh` seals the build's identity into
+`product.json` (`quality` and `updateUrl`; a local build gets no `updateUrl`, so it never
+updates); `build/release.mjs update-feed` writes
 the document after a release. The layout, the URL template, the two Windows feeds (portable
 zip vs installed setup) and the version-numbering rules live in
-[`updates/README.md`](https://github.com/Tomas-Platero/PiCode/blob/master/updates/README.md); the channel policy is ADR-015.
+[`updates/README.md`](https://github.com/Tomas-Platero/PiCode/blob/master/updates/README.md); the release policy is ADR-048.
 
 Besides the full release, a Hotfix or Minor update can ship a small signed package
 for the previous version; see [Updates and Hotfixes](Updates-and-Hotfixes).
@@ -156,18 +158,18 @@ A view cannot be opened from the command line, and `onView:` activation is invis
 is shown, so an end-to-end check of a view needs a **temporary built-in extension** that focuses
 it. That technique is recorded here because it is how the status view was verified.
 
-## 🚦 9. The release channels
+## 🚦 9. Releases and local builds
 
-One branch per channel; the feed lives on the channel's own branch (ADR-015):
+Changes are tried in a local build first; when it looks right, a `vX.Y.Z` tag on `master`
+releases it (ADR-048):
 
-| Channel | Branch | Feed |
+| Build | Made by | Updates |
 | --- | --- | --- |
-| **Stable** | `master` | `updates/stable/win32/x64/<target>/latest.json` |
-| **Beta** | `beta` | `updates/beta/win32/x64/<target>/latest.json` |
-| **Experimental** | `experimental` | `updates/experimental/win32/x64/<target>/latest.json` |
+| 🚀 **PiCode** | the release workflow, from a tag on `master` | `updates/stable/win32/x64/<target>/latest.json` on `master` |
+| 🧪 **PiCode Dev** | `npm run build`, on any branch | none: it never updates |
 
-Each channel installs **beside** the others: its own folder, its own profile and its own
-AppId, so removing one leaves the rest untouched. The per-channel release notes are in
+*PiCode Dev* installs **beside** PiCode: its own name, folder, data and AppId, so it never
+touches the installed copy. The release page description is in
 [`build/release-notes/`](https://github.com/Tomas-Platero/PiCode/blob/master/build/release-notes/).
 
 ## 🏷️ 10. What is PiCode's, and what is not

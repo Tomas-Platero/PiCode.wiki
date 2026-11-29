@@ -47,8 +47,8 @@ the gallery.
 ## ⬆️ No update is offered
 
 - Use **Help → Check for Updates**.
-- A newer release exists only if it was published on **your channel**: a
-  stable editor does not see a beta.
+- A build you made yourself (*PiCode Dev*) never updates: install the
+  released PiCode to get updates.
 - After a release, give it a few minutes: the update feed has to be live
   before editors can see it.
 - If a small update cannot be applied, the editor falls back to the full

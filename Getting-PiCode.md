@@ -29,21 +29,12 @@ user data, extensions, sessions, cache and the Pi profile.
 No profile travels inside the archive itself: fresh ZIP, fresh start.
 Continue with [First Run and the Wizard](First-Run-and-the-Wizard).
 
-## Choosing a channel
+## 🔄 Staying up to date
 
-Three channels share the same code, each on its own branch:
-
-| Channel | Branch | Version looks like | For |
-| --- | --- | --- | --- |
-| **Stable** | `master` | `2.4.0` | everyday use |
-| **Beta** | `beta` | `2.4.0-beta` | early access |
-| **Experimental** | `experimental` | `2.4.0-experimental` | freshest work |
-
-Each channel installs beside the others, with its own profile, and has
-its own update feed: the editor offers the update when one appears (see
-[Updates and Hotfixes](Updates-and-Hotfixes)). Switching channel means
-installing that channel's release; the editor follows the feed of the
-build you run.
+PiCode looks for updates on its own and offers one when it appears; small
+fixes arrive as a small, verified download (see
+[Updates and Hotfixes](Updates-and-Hotfixes)). Nothing is replaced until
+you restart.
 
 ## To work on it: clone and build
 
@@ -52,12 +43,14 @@ VS Code-derived editor with every PiCode change committed as code.
 Nothing is downloaded and nothing is patched — clone and compile:
 
 ```bash
-./build/build.sh    # full chain, dependencies installed once
+npm run build       # full chain, dependencies installed once
 ./build/build.sh -o # fast check — nothing installed or compiled
 ```
 
-Releases are produced by exactly this build: what you compile is what
-ships. The full dependency list, the five build phases and the GUI
+What you build is **PiCode Dev**: its own name, its own data and its own
+install, so it never touches the PiCode you already use, and it never
+updates itself. Releases come out of exactly this build: what you
+compile is what ships. The full dependency list, the five build phases and the GUI
 alternative are in [Building PiCode](Building-PiCode). If you plan to
 contribute, read [CONTRIBUTING.md][contrib] first — it names the rules
 that have burned the project before.

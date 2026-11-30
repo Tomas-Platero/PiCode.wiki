@@ -21,9 +21,14 @@ Any of these, any time:
   with its zones named.
 - **The Agent / Editor switch** at the top right of the window: the robot for
   Agent and `</>` for Editor, with the layout in use lit up (since 2.4.0).
-- **Settings → General → Layout** (Ctrl+,), or the `picode.appearance.layout`
-  setting (`agent` or `editor`).
+- **Settings → General → Layout** (Ctrl+,).
 - **Command Palette** → *PiCode: Switch Layout (Agent / Editor)*.
+
+**Each window has its own layout** (since 3.0.2). With two PiCode windows
+open, one can be in Agent and the other in Editor: switching one leaves the
+other as it is. Each folder remembers its layout, and a new window opens in
+the one you picked last (the `picode.appearance.layout` setting holds that
+choice). Two windows on the same folder share it.
 
 If something is left out of place after switching,
 **PiCode: Reset Layout to Default** puts every part where VS Code has it by
@@ -103,8 +108,9 @@ itself until you close it once.
 It uses the editor's own settings — floating panels, the side bar on the
 right, the icons at the top, no status bar — and moves views: the chat to the
 panel (docked on the left), the terminal and its siblings to the right bar and
-the sessions to the secondary side bar. What was there before is saved, and
-*Editor* hands it back exactly as it was.
+the sessions to the secondary side bar. All of it applies to that window
+only: your own settings and the other windows are left alone, and *Editor*
+hands the window back exactly as it was.
 
 ## 🚧 Not in Agent yet
 

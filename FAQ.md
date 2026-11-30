@@ -65,10 +65,10 @@ of any AI assistant. Credentials stay in PiCode's own profile;
 signing in to your PiCode Account, and cloud sync if you have Pro.
 
 The update check carries anonymous counts (PiCode version, system, and whether
-it was used today, this week or this month), and pi can send an anonymous
-notice when it is installed or updated. Both follow one switch, **Help improve
+it was used today, this week or this month). They follow one switch, **Help improve
 PiCode**: in the setup's last step and in **Settings › Account › Privacy**.
-Turn it off and nothing countable is sent.
+Turn it off and nothing countable is sent. Since 3.0.3 the bundled pi sends no
+install notice of its own.
 
 ## 🐛 How do I report a bug?
 

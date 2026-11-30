@@ -33,7 +33,7 @@ PowerShell cannot run them.
 ## 🏗️ The build
 
 ```bash
-npm run build                 # install what is missing, compile, pack, stage — as PiCode Dev
+npm run build                 # install what is missing, compile, pack, stage — portable PiCode
 npm run build -- --installer  # also build the installer (off by default)
 ./build/build.sh -o     # check the source and stop — seconds, nothing installed or compiled
 ./build/build.sh -i     # install dependencies even if the recorded state still matches
@@ -59,10 +59,11 @@ is asked for explicitly (`PICODE_SKIP_INSTALLER=no`), which is what the release 
 | `./PiCode-Win32-x64` | The pack output (phases 4 and 5), gitignored |
 | `./PiCode-Win32-x64/PiCode.exe` | The executable built from source |
 
-A build made on your machine is **PiCode Dev**: its own name, its own data and its own
-install, so it never touches the installed PiCode, and it never updates. The build stamps that
-identity into `product.json` while it runs and puts the original back when it ends — success,
-failure or `Ctrl-C` — so the tree is clean afterwards.
+A build made on your machine is **PiCode**, the same product that is published, as a portable
+pack: there is no channel to pick. Its data lives in its own `data/` folder, so it never touches
+the installed PiCode, and its title ends in *(local build)* so you can tell the two apart. The
+build stamps the product's identity into `product.json` while it runs and puts the original back
+when it ends — success, failure or `Ctrl-C` — so the tree is clean afterwards.
 
 ## ⬆️ Bringing a newer VS Code
 

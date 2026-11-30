@@ -47,9 +47,8 @@ npm run build       # full chain, dependencies installed once
 ./build/build.sh -o # fast check — nothing installed or compiled
 ```
 
-What you build is **PiCode Dev**: its own name, its own data and its own
-install, so it never touches the PiCode you already use, and it never
-updates itself. Releases come out of exactly this build: what you
+What you build is **PiCode** as a portable app: its data lives in its own
+folder, so it never touches the PiCode you already use. Releases come out of exactly this build: what you
 compile is what ships. The full dependency list, the five build phases and the GUI
 alternative are in [Building PiCode](Building-PiCode). If you plan to
 contribute, read [CONTRIBUTING.md][contrib] first — it names the rules

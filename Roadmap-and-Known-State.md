@@ -9,8 +9,8 @@ Honesty first: this page separates **shipped** from **in progress** from
 
 - **PiCode compiles from its own source.** The repository *is* the editor, with
   the product identity in `product.json`; releases come out of the same build.
-- **Local builds that keep to themselves** — `npm run build` makes PiCode Dev,
-  with its own name, data and install; it never updates and never touches the
+- **Local builds that keep to themselves** — `npm run build` makes PiCode as a
+  portable pack, with its data in its own folder; it never touches the
   installed PiCode. Releases come from `master`, and only the newest stays.
 - **Small updates** — Hotfix, Minor update and Release, with signed manifests,
   verified downloads and automatic rollback ([Updates and Hotfixes](Updates-and-Hotfixes)).

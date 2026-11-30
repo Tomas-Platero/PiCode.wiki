@@ -58,7 +58,7 @@ when something about the identity changes. It is the single home of the product 
 of **both version numbers** — the declared editor version (`version`, the one extensions
 validate against) and PiCode's own (`picodeVersion`, what the updater shows). See ADR-016 for
 why the declared version may lead the tree's upstream base. The build never rewrites it: it
-seals the build's identity (the released PiCode or *PiCode Dev*) into a copy for the pack
+seals the product's identity into a copy for the pack
 and puts it back.
 
 **Two findings shaped what it contains, and both came from running the build rather than
@@ -166,10 +166,10 @@ releases it (ADR-048):
 | Build | Made by | Updates |
 | --- | --- | --- |
 | 🚀 **PiCode** | the release workflow, from a tag on `master` | `updates/stable/win32/x64/<target>/latest.json` on `master` |
-| 🧪 **PiCode Dev** | `npm run build`, on any branch | none: it never updates |
+| 🧪 **Local build** | `npm run build`, on any branch | the same feed as PiCode |
 
-*PiCode Dev* installs **beside** PiCode: its own name, folder, data and AppId, so it never
-touches the installed copy. The release page description is in
+A local build is the same PiCode as a portable pack: its data lives in its own `data/` folder,
+so it never touches the installed copy, and its title ends in *(local build)*. The release page description is in
 [`build/release-notes/`](https://github.com/Tomas-Platero/PiCode/blob/master/build/release-notes/).
 
 ## 🏷️ 10. What is PiCode's, and what is not

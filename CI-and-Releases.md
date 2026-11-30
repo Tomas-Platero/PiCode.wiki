@@ -64,8 +64,8 @@ never leaves PiCode without a release.
 
 ## How a release is published
 
-1. Build and try it locally: `npm run build` gives you **PiCode Dev**, beside
-   the installed PiCode and with its own data. Release only when it looks right.
+1. Build and try it locally: `npm run build` gives you **PiCode** as a portable
+   pack, with its data in its own folder, beside the installed PiCode. Release only when it looks right.
 2. Bump the version in `product.json` (`version` and `picodeVersion`) (strictly greater
    than the last one).
 3. Land it on `master`: commit on a branch, open a pull request and merge it. Direct

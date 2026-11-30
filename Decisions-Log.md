@@ -160,8 +160,18 @@ Windows account on this computer can open, and each task reaches pi once. See
 
 ## ADR-048
 **PiCode is released from `master`, after trying it in a local build.** `npm run build` makes
-*PiCode Dev*, with its own name, data and install, and it never updates. Earlier beta and
+PiCode itself as a portable pack, with no channel to pick and its data in its own folder. Earlier beta and
 experimental installs move to PiCode with their data. Supersedes ADR-015.
+
+## ADR-049
+**Pictures with the ChatGPT plan, through PiCode's own tool.** With a ChatGPT model selected,
+the chat makes and edits pictures billed to that same plan. The reviewed third-party package
+changed the speed of every request and wrote outside the profile, so PiCode ships its own tool.
+
+## ADR-050
+**Artifacts: what pi makes, in view and shareable.** The Artifacts page lists what pi created in
+the project's sessions, rebuilt from the transcripts. With Pro, a file can be shared through a
+public link; shared pages are served sandboxed, apart from the site, and the link can be withdrawn.
 
 ---
 The precedence between papers is documented in

@@ -96,5 +96,18 @@ can see each other, and the agent can search and read your earlier
 conversations, including the ones from before you last closed PiCode. Tasks
 shows the agent's background work and its subagents.
 
+**Plan mode.** Turn on *Plan* in the chat (or type `/plan`) and Pi explores
+without changing anything, then presents a plan to approve. The plan opens as
+its own document next to the chat and is saved with its conversation, so
+*Open plan* brings it back later.
+
+**Artifacts.** Everything Pi creates in your sessions (documents, web pages,
+pictures, PDFs) waits on the *Artifacts* page, as cards that open in the right
+viewer. With Pro, any of them can be shared through a link that anyone can open
+in a browser, and the link can be withdrawn at any time.
+
+**Pictures with a ChatGPT plan.** With a ChatGPT model selected, Pi can make
+and edit pictures, billed to that same plan.
+
 ---
 Next: [Gentle AI and ODD](Gentle-AI-and-ODD)

@@ -142,8 +142,8 @@ root, so the compiled editor and the released one cannot disagree.
 `build/distribution/settings.json` are the first-run defaults, copied only when the user has
 no settings of their own. The profile is portable and disposable. The updater reads the
 static feed produced by `build/release.mjs update-feed` (layout in `updates/README.md`) from
-`master`, sealed into `product.json` by `build/build.sh`; a local build (*PiCode Dev*) carries
-no feed and never updates (ADR-048). Small updates travel as signed delta packages
+`master`, sealed into `product.json` by `build/build.sh`; a local build is that same PiCode, as
+a portable pack with its data in its own folder (ADR-048). Small updates travel as signed delta packages
 (ADR-034, [Updates and Hotfixes](Updates-and-Hotfixes)).
 
 ## 🧪 Testing

@@ -144,6 +144,11 @@ default. Profiles travel with [Cloud Sync](Cloud-Sync).
   (Open: skills that live *inside* packages are not discovered yet.)
 - **Tasks** shows what gentle-pi's subagents are doing — running now, and the
   last ones that finished.
+- **In the chat** (3.1.7), the agents an answer launches share one card: each
+  row says what the agent is doing in plain words and for how long, and the
+  card opens Tasks for the full detail. A turn pi runs on its own after a
+  background job shows as a quiet line across the conversation, not as a
+  message of yours, and Sessions marks the conversations still at work.
 - **Review discipline**: gentle-pi carries a native review lifecycle (RDD —
   receipt-driven development) whose switch belongs to the user; PiCode exposes
   its state where the rest of the editor reads state, and writes no policy of

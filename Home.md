@@ -63,7 +63,8 @@ ready. PiCode looks for updates by itself and offers them when one appears.
 - 🎨 **Themes.** A gallery that shows each theme's real colours, read
   from the theme itself: hover to try it on, click to keep it.
 - 🧩 **MCP servers in one place.** Add, edit, switch off or remove the
-  agent's external tools. pi calls them through the editor, so its
+  agent's external tools, including servers that speak the newest MCP
+  version (2026-07-28). pi calls them through the editor, so its
   confirmations and permissions apply.
 - 🌐 **It checks its own web work.** The agent drives the editor's built-in
   browser: after changing a page it starts the project, opens the page, reads
@@ -129,7 +130,7 @@ PiCode is an independent project, not an official distribution of any of them.
 - **Editor base:** built from the VS Code source. The editor reports
   `1.148.x` so extensions keep installing; the source descends from
   VS Code `1.135.0`.
-- **Bundled agent:** Pi `1.7.0`, pinned and installed from inside the
+- **Bundled agent:** Pi `1.8.0`, pinned and installed from inside the
   editor.
 - **Platforms:** Windows x64.
 - **License:** MIT. Available in 13 languages; the code and its default copy are English.

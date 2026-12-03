@@ -65,6 +65,11 @@ Honesty first: this page separates **shipped** from **in progress** from
   in front of the editor.
 - **pi drives the built-in browser** and ships with PiCode's own *web-preview*
   skill, so it checks its web changes on its own ([Pi Inside](Pi-Inside#the-built-in-browser)).
+- **Icons that come alive** (3.1.11): point at an icon in Settings, the top
+  bar, the side tabs, the sessions column, Status or the chat and it plays its
+  own little scene, in both layouts. *Playful animations* in *Settings ›
+  Accessibility* keeps them still, and the chat box is roomier, with bigger
+  buttons.
 - **Safer by default**: a folder's own pi configuration only loads when you trust
   the folder, sign-ins are bound to each attempt and full updates are signed.
 

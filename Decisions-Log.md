@@ -173,6 +173,12 @@ changed the speed of every request and wrote outside the profile, so PiCode ship
 the project's sessions, rebuilt from the transcripts. With Pro, a file can be shared through a
 public link; shared pages are served sandboxed, apart from the site, and the link can be withdrawn.
 
+## ADR-053
+**Enhance: a clearer message before sending.** A ✨ next to Send, shown only once something is
+typed, rewrites the draft into a clear request using the chat, AGENTS.md, git, the files the draft
+names and the project's memory. It never sends on its own and Ctrl+Z restores the draft. It uses
+the chat's model in one short request, not an agent session, so each tap costs a fraction of a cent.
+
 ---
 The precedence between papers is documented in
 [`docs/README.md`](https://github.com/Tomas-Platero/PiCode/blob/master/docs/README.md):

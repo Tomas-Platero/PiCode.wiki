@@ -101,6 +101,11 @@ without changing anything, then presents a plan to approve. The plan opens as
 its own document next to the chat and is saved with its conversation, so
 *Open plan* brings it back later.
 
+**Asking before it acts.** When Pi needs your go-ahead (stopping a running
+server, deleting something, a step you did not ask for), a card in the chat
+asks: *Allow*, *Don't allow*, or write what you would rather it did. Pi carries
+on with the answer in the same turn; closing the card counts as a no.
+
 **Artifacts.** Everything Pi creates in your sessions (documents, web pages,
 pictures, PDFs) waits on the *Artifacts* page, as cards that open in the right
 viewer. With Pro, any of them can be shared through a link that anyone can open

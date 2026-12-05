@@ -43,6 +43,7 @@ The agents' bundle is split into parts, each with its own switch:
 
 | Part | Files |
 | --- | --- |
+| Your instructions (since 3.1.18) | `APPEND_SYSTEM.md` |
 | Agents | `agents/`, `chains/`, `specpi/` |
 | Subagents | `subagents/`, `subagents.json` |
 | Skills | `skills/` |

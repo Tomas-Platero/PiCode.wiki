@@ -106,6 +106,16 @@ server, deleting something, a step you did not ask for), a card in the chat
 asks: *Allow*, *Don't allow*, or write what you would rather it did. Pi carries
 on with the answer in the same turn; closing the card counts as a no.
 
+**Your instructions (since 3.1.18).** *Settings › Agent › Instructions* holds
+what PiCode keeps in mind in every chat: the language you want, how long
+answers should be, what to check with you first. It is Pi's `APPEND_SYSTEM.md`
+in PiCode's profile, added to the project's own rules (its `AGENTS.md`), never
+in place of them. Say "from now on…" in a chat and a card offers to save the
+line: *Save* or *Not now*; nothing is written without it, and *Suggest saving
+preferences* turns the offer off. The instructions travel with Cloud sync, can
+be imported from the Pi on your computer and have their row in *Status ›
+Context*.
+
 **Artifacts.** Everything Pi creates in your sessions (documents, web pages,
 pictures, PDFs) waits on the *Artifacts* page, as cards that open in the right
 viewer. With Pro, any of them can be shared through a link that anyone can open

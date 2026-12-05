@@ -179,6 +179,13 @@ typed, rewrites the draft into a clear request using the chat, AGENTS.md, git, t
 names and the project's memory. It never sends on its own and Ctrl+Z restores the draft. It uses
 the chat's model in one short request, not an agent session, so each tap costs a fraction of a cent.
 
+## ADR-054
+**Your instructions, in every chat.** Pi's `APPEND_SYSTEM.md` becomes *Settings › Agent ›
+Instructions*: personal rules added to the project's `AGENTS.md`, never replacing them. PiCode can
+offer to save a lasting preference ("from now on…") through a *Save* / *Not now* card; nothing is
+written without it. The file syncs as its own part, imports without overwriting and shows in
+*Status › Context*.
+
 ---
 The precedence between papers is documented in
 [`docs/README.md`](https://github.com/Tomas-Platero/PiCode/blob/master/docs/README.md):

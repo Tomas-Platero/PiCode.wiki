@@ -53,6 +53,9 @@ with the same *Show or Hide Status Sections* picker.
 - The open project's name, with refresh and filter, and your sessions
   grouped by date.
 - At the bottom: your account (avatar, name and plan) and the gear.
+- From the keyboard, Ctrl+P → *Go to Session* (or type `session `) reopens
+  any conversation, in both layouts. In Agent, that list leaves out debugging,
+  tasks and quick chat, which stay a prefix away.
 
 ### The centre — the chat
 

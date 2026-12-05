@@ -53,8 +53,9 @@ without you restarting.
 ## 🧠 Does my agent remember things?
 
 Yes: Engram, built in, keeps what matters between conversations. Its store is
-`~/.engram` on your machine, shared with other agents that use Engram. See
-[Gentle AI and ODD](Gentle-AI-and-ODD).
+`~/.engram` on your machine, shared with other agents that use Engram. Whenever
+PiCode searches, reads or saves its memory, the chat shows it as a row with a 🧠
+(since 3.1.16). See [Gentle AI and ODD](Gentle-AI-and-ODD).
 
 ## 🕵️ Does PiCode send my code anywhere?
 

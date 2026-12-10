@@ -37,6 +37,10 @@ the Command Palette and VS Code's own sync notices all open it instead of
 VS Code's sync list. It shows where your setup goes (this computer, the cloud,
 your other computers), the state with its actions, and one switch per part.
 
+**On a new computer (since 3.2.0)** the setup brings everything back as soon as
+you sign in with Pro. And when files differ on two computers, one answer covers
+all of them: PiCode says how many will change and asks before replacing them.
+
 ## Your agents, part by part (since 2.4.0)
 
 The agents' bundle is split into parts, each with its own switch:

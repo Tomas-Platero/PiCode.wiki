@@ -5,40 +5,37 @@ exists**: no terminal step is needed to reach a working agent. The same
 window comes back as `PiCode: Set up PiCode` from the Command Palette, and as an
 update screen when a new major version changes what it asks.
 
-## The steps
+## The steps (since 3.2.0)
 
-Every step can be skipped, and each choice is an ordinary setting you can
-change later.
+PiCode goes through the steps with you and explains each one. Every step can be
+skipped, *Leave the rest as it comes* finishes at once, and each choice is an
+ordinary setting you can change later. The list on the left uses colours: green
+for what you chose, violet for what came ready, red for what you haven't opened.
 
-1. **Welcome.** The window opens in **your computer's language** (the flag
-   list at the bottom left changes it) and, while you go through the steps,
-   gets that language ready for the editor — see [Languages](Languages).
-   The account card is where you sign in or sign up: the account is free
-   (email, Google or GitHub), **Pro** adds cloud sync, and the plans are one
-   click away. Skip it and everything keeps working locally.
-2. **Layout.** *How you work*: **Agent** (marked by default, with a *New* tag)
-   or **Editor**. Each is drawn with its zones named; see
-   [Two Ways of Working](Layouts-Agent-and-Editor).
-3. **Agent.** Which pi answers:
-   - **Built-in pi** (recommended): installed by PiCode, with its profile
-     inside PiCode's `data/`. Updated from the editor — nobody installs or
-     configures anything by hand.
-   - **Your installed pi**: connect to a pi that already lives on your
-     machine, to use its data where it is. PiCode never writes to it.
-4. **Model.** Sign in with a subscription (ChatGPT, Claude, Copilot, Grok,
-   Kimi, Meta, OpenRouter…) or declare a compatible endpoint with an API
-   key, then choose the default model. The sign-in flows are Pi's own.
-5. **Look.** A gallery that paints every card in the theme's own colours;
-   more themes install from the editor.
-6. **Extras.** A few optional switches, how much of your project travels with
-   each message, and Gentle AI's tone and permissions.
-7. **Ready.** A summary, where to start (a folder, a clone, or a blank
-   window) and the **Privacy** card: the *Help improve PiCode* switch, on by
-   default, saved when you finish. Someone who updates without seeing the
-   setup is asked once in the editor.
+1. **Account.** Sign in or sign up (free, with email, Google or GitHub). With
+   **Pro** you can bring your settings, agents and extensions back from the
+   cloud, and PiCode then shows only the steps that are still missing. If the
+   computer already has work of its own, it asks which side to keep. You can
+   also import from your own agent or from VS Code, with no account at all.
+   The window opens in your computer's language; see [Languages](Languages).
+2. **Layout.** **Agent** (marked by default) or **Editor**. Each is drawn with
+   its zones named; see [Two Ways of Working](Layouts-Agent-and-Editor).
+3. **Agent.** *Provider*: sign in with a subscription (ChatGPT, Claude,
+   Copilot…) or add an API key. *Model*: every model you have connected, in a
+   table you can search, filter and sort.
+4. **Gentle AI.** *How they work*: the agents' tone, how much they ask before
+   acting, and whether they may keep working in the background. *Memory*: what
+   they remember between chats.
+5. **About you.** How you'd like PiCode to answer, in your own words. It is the
+   same text as *Settings › Agent › Instructions*.
+6. **Add-ons.** Two galleries: agent packages and editor extensions. What you
+   pick installs when the editor opens.
+7. **Look.** A theme, the text size and reduced motion.
+8. **Ready.** A summary that says what is left, where to start, and the
+   **Privacy** card with the *Help improve PiCode* switch.
 
-The page keeps its place when you choose something, so choosing never throws
-you back to the top of a step.
+If the chat still needs a provider or a model, a card above the chat box says
+so until both are there.
 
 Importing an existing external profile is offered with counts — what would
 come in: packages, connections, skills and conversations.

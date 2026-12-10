@@ -21,8 +21,8 @@ already there: the chat, your providers, your memory and your skills.
 
 1. **Download** a release and unzip it (Windows x64 today).
 2. **Open it.** A setup window comes first, in your computer's language:
-   choose how you work (Agent or Editor), your agent, a model, a theme and a
-   few extras. Every step can be skipped, and `PiCode: Set up PiCode` brings
+   PiCode takes you through it, from your account to your model and theme.
+   Every step can be skipped, and `PiCode: Set up PiCode` brings
    it back later.
 3. **Open the editor's chat** and ask the agent to do something.
 

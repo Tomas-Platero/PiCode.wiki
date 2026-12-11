@@ -45,7 +45,7 @@ ready. PiCode looks for updates by itself and offers them when one appears.
   and runs commands on its own; the MCP servers you connect in the editor
   still ask first.
 - 🔌 **Your AI providers.** Connect with an API key or a subscription
-  (ChatGPT, Claude, Copilot, Grok, Kimi, Meta, OpenRouter…), or declare
+  (ChatGPT, Claude, Copilot, Google AI Ultra, Grok, Kimi, Meta, OpenRouter…), or declare
   a compatible endpoint. Pick the model per conversation.
 - 🤖 **Two ways of working: Agent or Editor.** *Editor* is the VS Code you
   know. *Agent* moves the same editor around the conversation: your sessions
@@ -126,11 +126,11 @@ PiCode is an independent project, not an official distribution of any of them.
 
 ## 📊 Quick facts
 
-- **Current release:** PiCode `3.0.3`.
+- **Current release:** PiCode `3.2.1`.
 - **Editor base:** built from the VS Code source. The editor reports
-  `1.148.x` so extensions keep installing; the source descends from
+  `1.149.x` so extensions keep installing; the source descends from
   VS Code `1.135.0`.
-- **Bundled agent:** Pi `1.8.0`, pinned and installed from inside the
+- **Bundled agent:** Pi `1.9.1`, pinned and installed from inside the
   editor.
 - **Platforms:** Windows x64.
 - **License:** MIT. Available in 13 languages; the code and its default copy are English.

@@ -14,9 +14,9 @@ account itself is free. See
 
 ## 🔑 Do I need an API key?
 
-Not necessarily. Pi knows how to connect dozens of providers, and **8** of
+Not necessarily. Pi knows how to connect dozens of providers, and several of
 them sign in with a subscription you already pay for (ChatGPT, Claude
-Pro/Max, Copilot, Grok, Kimi, Meta, OpenRouter, Radius). The rest are
+Pro/Max, Copilot, Google AI Ultra, Grok, Kimi, Meta, OpenRouter, Radius). The rest are
 key-based, and you can also declare any OpenAI-compatible endpoint with
 your own base URL. See [Pi Inside](Pi-Inside).
 

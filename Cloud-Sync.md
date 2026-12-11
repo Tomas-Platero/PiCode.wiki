@@ -30,6 +30,23 @@ it carries the agent harness — `agents/`, `subagents/`, `skills/`,
 `mcp-adapter.json` — as a bundle of files. Merging is last-writer-wins per file;
 a file changed on both sides becomes one whole-file conflict.
 
+## Safe copies, memory and comments (since 4.0)
+
+Three more Pro features. The first two are off until you turn them on, in
+**Settings › Chat and agent**:
+
+- **Safe copies in the cloud.** A copy of the files the agent changes goes to
+  your account. Get them back on any computer with *PiCode: Recover Files from
+  the Cloud*; they land in a new folder, so nothing is overwritten. Files that
+  look like they hold keys or passwords stay on your computer.
+- **Your memory on every computer.** The whole memory travels, **including the
+  messages you wrote** to PiCode and to any other AI tool on that computer that
+  shares it. It syncs on its own, or with *PiCode: Sync Memory Now*.
+- **Comments on shared files.** Whoever opens a link you shared can leave a
+  comment under the file, with no account. Read them with *PiCode: Comments on
+  Shared Files*, ask the agent to fix it, and put the new version on the same
+  link.
+
 ## Where you manage it
 
 Everything is on one page: **Settings › Account › Cloud sync**. The settings menu (gear),

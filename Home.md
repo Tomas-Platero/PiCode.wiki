@@ -40,6 +40,13 @@ ready. PiCode looks for updates by itself and offers them when one appears.
 
 ## 🌟 What you get
 
+- 🔍 **Work you can trust (since 4.0).** *Go Back in Time* undoes any request,
+  even days later and even a file deleted by a command. Files the agent changed
+  stay marked until you open them. When it finishes, it lists what you asked for
+  and which command proved each point. *Pulse and Savings* shows which model
+  works best for you and what you have saved.
+- 🗂️ **Everything it makes, opened inside (since 4.0).** Spreadsheets, Word
+  documents, PDFs, video and audio open right on the Artifacts page.
 - 💬 **AI chat, built in.** Streaming answers, tools, reasoning and your
   project's context, right in the editor. It reads your code, edits files
   and runs commands on its own; the MCP servers you connect in the editor

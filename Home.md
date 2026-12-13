@@ -48,7 +48,8 @@ ready. PiCode looks for updates by itself and offers them when one appears.
 - 🗂️ **Everything it makes, opened inside (since 4.0).** Spreadsheets, Word
   documents, PDFs, video and audio open right on the Artifacts page.
 - 💬 **AI chat, built in.** Streaming answers, tools, reasoning and your
-  project's context, right in the editor. It reads your code, edits files
+  project's context, right in the editor. Type `@` to point it at a file of
+  your project. It reads your code, edits files
   and runs commands on its own; the MCP servers you connect in the editor
   still ask first.
 - 🔌 **Your AI providers.** Connect with an API key or a subscription
@@ -133,11 +134,11 @@ PiCode is an independent project, not an official distribution of any of them.
 
 ## 📊 Quick facts
 
-- **Current release:** PiCode `3.2.1`.
+- **Current release:** PiCode `4.0.5`.
 - **Editor base:** built from the VS Code source. The editor reports
   `1.149.x` so extensions keep installing; the source descends from
   VS Code `1.135.0`.
-- **Bundled agent:** Pi `1.9.1`, pinned and installed from inside the
+- **Bundled agent:** Pi `1.10.0`, pinned and installed from inside the
   editor.
 - **Platforms:** Windows x64.
 - **License:** MIT. Available in 13 languages; the code and its default copy are English.

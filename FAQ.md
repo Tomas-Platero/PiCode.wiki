@@ -43,6 +43,12 @@ It is built from the VS Code source, rebranded. Extensions install from
 third-party builds to use their gallery. A theme or extension that
 exists only on the Microsoft Marketplace cannot be installed here.
 
+PiCode has its own **Extensions** page (since 4.0.7): *Discover* to browse
+by category and install in one click, *Installed* for what you have, and
+*Updates* for new versions with *Update all*. In the Agent layout it is
+under *Customization*; in the Editor layout, the *Extensions* icon on the
+left.
+
 ## 🔄 How do I update PiCode?
 
 The editor checks for updates by itself and offers one when it

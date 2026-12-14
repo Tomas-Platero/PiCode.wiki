@@ -134,7 +134,7 @@ PiCode is an independent project, not an official distribution of any of them.
 
 ## 📊 Quick facts
 
-- **Current release:** PiCode `4.0.6`.
+- **Current release:** PiCode `4.0.8`.
 - **Editor base:** built from the VS Code source. The editor reports
   `1.149.x` so extensions keep installing; the source descends from
   VS Code `1.135.0`.

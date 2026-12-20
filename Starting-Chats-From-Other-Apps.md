@@ -34,7 +34,6 @@ What you see in PiCode:
 
 - the window that already has that project comes to the front, or a new window opens; it never
   replaces the project you have open in another window;
-- if the folder is not trusted yet, PiCode asks first, and nothing is sent until you agree;
 - a new chat starts with the assignment, and appears in **Sessions** as `OMPM-42 · Fix the login`;
 - it uses the same memory as any other chat in that project.
 

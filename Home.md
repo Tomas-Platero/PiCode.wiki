@@ -95,10 +95,10 @@ ready. PiCode looks for updates by itself and offers them when one appears.
   feature with a small demo you can try and a button that does it for real.
 - 📥 **Import, one item at a time.** Bring packages, themes, extensions,
   settings and shortcuts over from another pi or from VS Code.
-- ☁️ **PiCode Account.** A window of its own. Free gives you the account; **Pro**
+- ☁️ **PiCode Account.** Account in Settings, with its own pages. Free gives you the account; **Pro**
   adds cloud sync of your profile (chosen part by part, encrypted) and your
   GitHub and Jira issues beside your code, ready to hand to the agent with
-  *Fix with pi*. See [Cloud Sync](Cloud-Sync).
+  *Fix with PiCode*. See [Cloud Sync](Cloud-Sync).
 
 ## 🗺️ Where to go
 
@@ -132,9 +132,9 @@ PiCode is an independent project, not an official distribution of any of them.
 
 ## 📊 Quick facts
 
-- **Current release:** PiCode `4.0.8`.
+- **Current release:** PiCode `5.0.0`.
 - **Editor base:** built from the VS Code source. The editor reports
-  `1.149.x` so extensions keep installing; the source descends from
+  `1.151.x` so extensions keep installing; the source descends from
   VS Code `1.135.0`.
 - **Bundled agent:** Pi `1.10.0`, pinned and installed from inside the
   editor.

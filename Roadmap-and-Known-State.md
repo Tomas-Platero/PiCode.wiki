@@ -53,7 +53,7 @@ Honesty first: this page separates **shipped** from **in progress** from
   chat, the thinking picker greys out levels the model refuses, and pi's
   package installs never wait on a password prompt.
 - **GitHub and Jira issues (Pro)**: a panel per service in Status, a viewer with a
-  real Jira board (drag cards, edit fields) and *Fix with pi*. The tokens live on
+  real Jira board (drag cards, edit fields) and *Fix with PiCode*. The tokens live on
   the server, never in the editor.
 - **An interactive What's New** window, a new *About* window, and an **Import**
   window for pi and VS Code.
@@ -70,8 +70,7 @@ Honesty first: this page separates **shipped** from **in progress** from
   own little scene, in both layouts. *Playful animations* in *Settings ›
   Accessibility* keeps them still, and the chat box is roomier, with bigger
   buttons.
-- **Safer by default**: a folder's own pi configuration only loads when you trust
-  the folder, sign-ins are bound to each attempt and full updates are signed.
+- **Safer by default**: sign-ins are bound to each attempt and full updates are signed. Every folder opens as trusted, so the agent loads its configuration without a trust prompt.
 
 ## In progress
 

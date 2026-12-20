@@ -1,7 +1,6 @@
 # 🧠 PiCode
 
-**An agentic code editor with its own AI inside — not an assistant you
-install afterwards.**
+**An agentic code editor with its own AI inside.**
 
 PiCode is a free, open-source editor built from the VS Code source, with
 the [Pi][pi] coding agent and the [Gentle AI][gentle] workflow harness
@@ -13,9 +12,8 @@ already there: the chat, your providers, your memory and your skills.
 > [Gentleman Programming](https://github.com/Gentleman-Programming). Go star their
 > projects: a good part of what makes PiCode useful is theirs.
 
-> **Free and complete.** No feature is held back and nothing needs a
-> server. The paid part is cloud sync of your profile — never a locked
-> feature.
+> **Free and complete.** The editor and agent run on your computer and need
+> no server. The paid part is cloud sync of your profile.
 
 ## ⚡ The 30-second version
 
@@ -78,9 +76,9 @@ ready. PiCode looks for updates by itself and offers them when one appears.
   browser: after changing a page it starts the project, opens the page, reads
   it or takes a screenshot, tries what it changed and fixes what is off before
   saying it is done. See [Pi Inside](Pi-Inside#the-built-in-browser).
-- 📊 **A status panel that tells the truth.** Which pi is answering, its
-  version, your providers, every MCP server and its state, the model and
-  thinking level in use, what the session has cost.
+- 📊 **Live status and cost.** Which agent is answering, its version, your
+  providers, every MCP server and its state, the model and thinking level in
+  use, and what the session has cost.
 - 🧠 **Gentle AI and Engram, built in.** The ODD method, specialised
   subagents and a memory your agent keeps between conversations — nothing to
   install.
@@ -93,8 +91,8 @@ ready. PiCode looks for updates by itself and offers them when one appears.
 - 📈 **Context and plan limits in sight.** Status shows what fills the
   conversation, part by part, with a one-click *Compact session*; a ring beside
   the chat fills up as you use your ChatGPT, Claude or NaN plan.
-- 🎁 **What's New you can try.** After an update, a window explains each
-  novelty with a demo you can play with and a button that does it for real.
+- 🎁 **What's new, with demos.** After an update, a window explains each new
+  feature with a small demo you can try and a button that does it for real.
 - 📥 **Import, one item at a time.** Bring packages, themes, extensions,
   settings and shortcuts over from another pi or from VS Code.
 - ☁️ **PiCode Account.** A window of its own. Free gives you the account; **Pro**

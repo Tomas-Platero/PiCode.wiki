@@ -20,7 +20,7 @@ cloud sync of that folder, never a feature lock.
 
 | | Extension-based setups | PiCode |
 | --- | --- | --- |
-| Agent surface | a webview bolted on | the editor's own Chat |
+| Agent surface | a webview added on top | the editor's own Chat |
 | Runtime | whatever is on `PATH` | Pi pinned, updated from inside |
 | Configuration | spread across profiles | one `data/` profile |
 | Copilot | disabled but still shipped | product keys deleted from the build |

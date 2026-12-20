@@ -1,6 +1,6 @@
 # 📥 Getting PiCode
 
-Two ways in, for two different people.
+Use PiCode, or build it yourself.
 
 ## To use it: download a release
 

@@ -16,7 +16,7 @@ PiCode runs on Gentle AI and Engram out of the box — nothing to install:
 - **`gentle-engram`** (pinned) and the **Engram** program — the memory your
   agent keeps between conversations. Typing `engram` in the integrated terminal
   works.
-- **`pi-intercom`** (pinned) — open chats and subagents can message each other.
+- **Messages between chats** — `gentle-pi` lets open chats message each other, and asks your permission before sending.
 - **`pi-web-access`** (pinned) — lets the agents search the web and read pages, with no keys to set up.
 - **Context7** — up-to-date documentation for libraries and frameworks, added once to your MCP servers. Remove it and it stays removed.
 - Two of Gentle AI's skills that `gentle-pi` does not bring: **Go testing** and **issue triage**.
@@ -30,7 +30,7 @@ profile, never in a Pi that happens to be on your machine.
 ## 📌 How Gentle AI stays up to date
 
 Pinned does not mean frozen. When Gentleman Programming publishes a new
-`gentle-pi`, `gentle-engram`, `pi-intercom`, `pi-web-access` or Engram, it reaches you in three
+`gentle-pi`, `gentle-engram`, `pi-web-access` or Engram, it reaches you in three
 steps:
 
 1. **🤖 PiCode's bot picks it up.** Once a day it looks for a new stable
@@ -62,7 +62,7 @@ release.
 
 *In the PiCode release after 0.6.0.* You do not have to wait for PiCode:
 **Status → Updates** (and the update notice in the status bar) lists Pi, its
-packages, `gentle-pi`, `gentle-engram`, `pi-intercom`, `pi-web-access` and the memory engine,
+packages, `gentle-pi`, `gentle-engram`, `pi-web-access` and the memory engine,
 each with its current and its new version, and one **Update** takes them all.
 Each package also has **Update** on its row in the Packages page.
 

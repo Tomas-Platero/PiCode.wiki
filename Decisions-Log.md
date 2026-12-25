@@ -147,6 +147,7 @@ publishes.
 ## ADR-033
 **pi-intercom ships with the editor:** open chats can message each other, and
 each chat is its own Pi conversation.
+*Since 5.1.3 the package is gone: chats message each other through gentle-pi.*
 
 ## ADR-034
 **Small updates: hotfix, minor update and release.** One numbering; a small,

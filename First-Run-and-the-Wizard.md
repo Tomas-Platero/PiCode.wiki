@@ -1,9 +1,10 @@
 # 🪄 First Run and the Wizard
 
-The first launch opens a **setup window of its own, before the editor
-exists**: no terminal step is needed to reach a working agent. The same
-window comes back as `PiCode: Set up PiCode` from the Command Palette, and as an
-update screen when a new major version changes what it asks.
+Since 5.1, the setup runs **inside PiCode**: the editor opens behind it, covered,
+and each choice is applied as you make it, so when you finish you can start
+working without a restart. No terminal step is needed to reach a working agent.
+It comes back with *Set Up PiCode* on the Welcome page, and as an update screen
+when a new major version changes what it asks.
 
 ## The steps (since 3.2.0)
 
@@ -31,7 +32,9 @@ for what you chose, violet for what came ready, red for what you haven't opened.
 6. **Add-ons.** Two galleries: agent packages and editor extensions. What you
    pick installs when the editor opens.
 7. **Look.** A theme, the text size and reduced motion.
-8. **Ready.** A summary that says what is left, where to start, and the
+8. **Phone.** Pair the PiCode Mobile app with a QR and a one-time code. It is
+   optional and stays off until you turn it on.
+9. **Ready.** A summary that says what is left, where to start, and the
    **Privacy** card with the *Help improve PiCode* switch.
 
 If the chat still needs a provider or a model, a card above the chat box says
@@ -44,17 +47,19 @@ confirmation.
 
 ## Your language
 
-The editor's language is fixed when the program starts, so the setup cannot
-switch it live. It downloads your language pack while you go through the steps;
-after the **first** setup the editor installs it and restarts once, already in
-your language. If you open the setup again later, the editor offers the switch
-instead of doing it. All of it is in [Languages](Languages).
+The first time, PiCode starts in your computer's language before any window
+opens, so the setup and the editor behind it already speak it. Choosing another
+language in the setup is the only choice that needs a restart. All of it is in
+[Languages](Languages).
 
 ## After the wizard
 
 - The editor's Chat is the surface: open it and ask.
-- PiCode's settings live in the editor's own Settings tree, under the
-  PiCode node. There is no separate PiCode settings page, by design.
+- PiCode's settings live in one *Settings* window, in five groups (General,
+  Code, Agent, Models & tools and Account). The editor's own tree is still there
+  as *All settings*.
+- The **Connectors** page connects the agent to your apps; see
+  [Connectors](Connectors).
 - Everything the wizard wrote lives in `data/`. That folder is what
   cloud sync (Pro) moves between machines as one unit.
 

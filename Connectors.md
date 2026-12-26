@@ -7,6 +7,8 @@ the chat and the agent reads and updates that app with your account.
 ## Where it is
 
 - In the **Agent** layout, in the sessions column.
+- In the *Editor* layout, with the plug icon on the left, below Extensions, or
+  from the *View* menu (since 5.1.5).
 - In any layout, with *Show Connectors* in the Command Palette.
 
 Apps are grouped by what they do (productivity, files, development, design…),

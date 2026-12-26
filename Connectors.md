@@ -22,6 +22,15 @@ with a search box and filters, including *Connected*.
 
 The agent asks before it deletes, sends or publishes anything in an app.
 
+## On your phone
+
+Since PiCode 5.1.6, the PiCode Mobile app (1.2 or later) shows your apps and whether
+any needs you to sign in again. With Pro, you can also attach up to three GitHub or
+Jira issues to a message.
+
+You still install apps and sign in on the computer. A chat started on the phone
+cannot use the connected apps yet.
+
 ## Coming soon
 
 Some apps need PiCode to be approved by the service first. Until then their card

@@ -16,7 +16,7 @@ PiCode runs on Gentle AI and Engram out of the box — nothing to install:
 - **`gentle-engram`** (pinned) and the **Engram** program — the memory your
   agent keeps between conversations. Typing `engram` in the integrated terminal
   works.
-- **Messages between chats** — `gentle-pi` lets open chats message each other, and asks your permission before sending.
+- **Messages between chats** — `gentle-pi` lets open chats message each other, and asks your permission before sending. The chat that receives a message shows it, with its answer.
 - **`pi-web-access`** (pinned) — lets the agents search the web and read pages, with no keys to set up.
 - **Context7** — up-to-date documentation for libraries and frameworks, added once to your MCP servers. Remove it and it stays removed.
 - Two of Gentle AI's skills that `gentle-pi` does not bring: **Go testing** and **issue triage**.
